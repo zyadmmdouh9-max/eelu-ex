@@ -1,826 +1,224 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl" data-theme="light">
+<html lang="ar" dir="rtl">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Auditing Review</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ملخص النسب المالية الشامل — Financial Ratios Cheat Sheet</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
 <style>
-:root{
-  --bg:#f6f3ec; --bg2:#efe9dd; --surface:#ffffff; --surface2:#faf7f1; --line:#e4dccb; --line2:#d8cdb6;
-  --ink:#16182b; --ink2:#4a4e68; --muted:#80849c;
-  --brand:#2a2f8f; --brand2:#4b52d6; --accent:#f2a516; --accent2:#ffcf5a;
-  --ok:#119a62; --ok-bg:#e3f6ec; --bad:#d63a4a; --bad-bg:#fde7e9;
-  --s1:#4b52d6; --s2:#0e9f9a; --s4:#e08a00; --s5:#2f9e44; --sx:#c2417a;
-  --shadow:0 1px 2px rgba(22,24,43,.06),0 8px 24px -12px rgba(22,24,43,.18);
-  --shadow-lg:0 30px 60px -30px rgba(22,24,43,.35);
-  --r:18px; --r-sm:12px;
-  --grid:rgba(42,47,143,.06);
-}
-[data-theme="dark"]{
-  --bg:#0b0d1a; --bg2:#10132a; --surface:#141833; --surface2:#191e3d; --line:#252b52; --line2:#323a6b;
-  --ink:#eef0ff; --ink2:#b8bce0; --muted:#7f85b3;
-  --brand:#9aa1ff; --brand2:#7c84ff; --accent:#ffbe3b; --accent2:#ffd86b;
-  --ok:#37d38c; --ok-bg:rgba(55,211,140,.12); --bad:#ff6577; --bad-bg:rgba(255,101,119,.12);
-  --s1:#8b91ff; --s2:#2fd3cc; --s4:#ffb02e; --s5:#5fd36f; --sx:#ff7ab3;
-  --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -14px rgba(0,0,0,.7);
-  --shadow-lg:0 30px 70px -30px rgba(0,0,0,.8);
-  --grid:rgba(154,161,255,.05);
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{
-  margin:0; background:var(--bg); color:var(--ink);
-  font-family:"Plus Jakarta Sans","Cairo",system-ui,sans-serif; font-size:16px; line-height:1.7;
-  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
-  background-size:32px 32px; transition:background-color .3s,color .3s;
-  -webkit-font-smoothing:antialiased;
-}
-html[lang="ar"] body{font-family:"Cairo","Plus Jakarta Sans",system-ui,sans-serif}
-.en{direction:ltr;unicode-bidi:isolate;font-family:"Plus Jakarta Sans","Cairo",sans-serif}
-button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
-
-/* ===== Top bar ===== */
-.top{position:sticky;top:0;z-index:50;backdrop-filter:blur(14px) saturate(1.4);-webkit-backdrop-filter:blur(14px) saturate(1.4);
-  background:color-mix(in srgb,var(--bg) 78%,transparent);border-bottom:1px solid var(--line)}
-.top .wrap{display:flex;align-items:center;gap:14px;height:66px}
-.logo{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:-.01em;font-size:17px;white-space:nowrap}
-.logo-mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;
-  background:linear-gradient(135deg,var(--brand2),var(--brand));color:#fff;box-shadow:0 6px 16px -6px var(--brand2)}
-[data-theme="dark"] .logo-mark{color:#0b0d1a}
-.logo small{display:block;font-size:11px;font-weight:600;color:var(--muted);letter-spacing:.02em;line-height:1.1}
-.nav{display:flex;gap:4px;margin-inline-start:auto;overflow-x:auto;scrollbar-width:none}
-.nav::-webkit-scrollbar{display:none}
-.nav button{padding:8px 13px;border-radius:999px;font-size:14px;font-weight:700;color:var(--ink2);white-space:nowrap;transition:.2s}
-.nav button:hover{background:var(--surface2);color:var(--ink)}
-.nav button.on{background:var(--ink);color:var(--bg)}
-.tools{display:flex;gap:8px}
-.tbtn{height:40px;min-width:40px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:var(--surface);
-  display:inline-flex;align-items:center;justify-content:center;gap:6px;font-weight:800;font-size:13px;transition:.2s;box-shadow:var(--shadow)}
-.tbtn:hover{border-color:var(--brand2);transform:translateY(-1px)}
-.tbtn svg{width:18px;height:18px}
-@media (max-width:860px){.nav{display:none}.top .wrap{justify-content:space-between}}
-
-/* mobile section bar */
-.mnav{display:none;gap:6px;overflow-x:auto;padding:10px 20px;border-bottom:1px solid var(--line);scrollbar-width:none}
-.mnav::-webkit-scrollbar{display:none}
-.mnav button{padding:7px 12px;border-radius:999px;border:1px solid var(--line);background:var(--surface);font-size:13px;font-weight:700;white-space:nowrap}
-.mnav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-@media (max-width:860px){.mnav{display:flex}}
-
-/* ===== Hero ===== */
-.hero{padding:56px 0 30px;position:relative}
-.eyebrow{display:inline-flex;align-items:center;gap:8px;padding:6px 12px;border-radius:999px;background:var(--surface);border:1px solid var(--line);
-  font-size:13px;font-weight:700;color:var(--ink2)}
-.eyebrow i{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 4px color-mix(in srgb,var(--accent) 25%,transparent)}
-.hero h1{font-size:clamp(34px,5.6vw,64px);line-height:1.08;margin:18px 0 14px;letter-spacing:-.03em;font-weight:800}
-html[lang="ar"] .hero h1{line-height:1.3;letter-spacing:0}
-.hero h1 .hl{background:linear-gradient(120deg,var(--brand2),var(--sx) 60%,var(--accent));-webkit-background-clip:text;background-clip:text;color:transparent}
-.hero p.lead{font-size:18px;color:var(--ink2);max-width:640px;margin:0}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin-top:26px}
-.stat{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:12px 18px;box-shadow:var(--shadow);min-width:130px}
-.stat b{display:block;font-size:26px;line-height:1.1;font-weight:800}
-.stat span{font-size:13px;color:var(--muted);font-weight:600}
-
-/* ===== Section cards (home) ===== */
-.secgrid{display:grid;grid-template-columns:repeat(2,1fr);gap:18px;padding:16px 0 30px}
-@media (max-width:760px){.secgrid{grid-template-columns:1fr}}
-.scard{--c:var(--s1);position:relative;background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:24px;overflow:hidden;
-  box-shadow:var(--shadow);transition:transform .25s,box-shadow .25s,border-color .25s}
-.scard:hover{transform:translateY(-3px);box-shadow:var(--shadow-lg);border-color:color-mix(in srgb,var(--c) 45%,var(--line))}
-.scard::before{content:"";position:absolute;inset:0 0 auto 0;height:5px;background:var(--c)}
-.scard .num{position:absolute;inset-inline-end:18px;top:6px;font-size:96px;font-weight:800;line-height:1;color:var(--c);opacity:.10;letter-spacing:-.05em}
-.scard .tag{display:inline-block;font-size:12px;font-weight:800;color:var(--c);background:color-mix(in srgb,var(--c) 12%,transparent);padding:4px 10px;border-radius:999px}
-.scard h3{font-size:23px;margin:10px 0 4px;line-height:1.3}
-.scard p{margin:0 0 16px;color:var(--ink2);font-size:15px}
-.topics{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:18px}
-.topics span{font-size:12px;font-weight:700;padding:4px 9px;border-radius:8px;background:var(--surface2);border:1px solid var(--line);color:var(--ink2)}
-.prog{height:8px;background:var(--surface2);border-radius:99px;overflow:hidden;border:1px solid var(--line)}
-.prog i{display:block;height:100%;background:linear-gradient(90deg,var(--c),color-mix(in srgb,var(--c) 60%,#fff));border-radius:99px;transition:width .6s}
-.progtxt{display:flex;justify-content:space-between;font-size:12px;color:var(--muted);font-weight:700;margin:8px 0 16px}
-.row{display:flex;gap:10px;flex-wrap:wrap}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:11px 18px;border-radius:13px;font-weight:800;font-size:15px;transition:.2s;border:1px solid transparent}
-.btn svg{width:18px;height:18px}
-.btn.pri{background:var(--c,var(--brand2));color:#fff;box-shadow:0 8px 20px -10px var(--c,var(--brand2))}
-[data-theme="dark"] .btn.pri{color:#0b0d1a}
-.btn.pri:hover{filter:brightness(1.08);transform:translateY(-1px)}
-.btn.sec{background:var(--surface2);border-color:var(--line);color:var(--ink)}
-.btn.sec:hover{border-color:var(--c,var(--brand2))}
-.btn.ghost{color:var(--ink2)}
-.btn.ghost:hover{color:var(--ink);background:var(--surface2)}
-.btn:disabled{opacity:.4;pointer-events:none}
-
-.examcard{--c:var(--sx);background:linear-gradient(135deg,#1b1f4b,#2a2f8f 55%,#5b2a86);color:#fff;border-radius:24px;padding:30px;position:relative;overflow:hidden;box-shadow:var(--shadow-lg);margin-bottom:40px}
-.examcard::after{content:"";position:absolute;width:340px;height:340px;border-radius:50%;inset-inline-end:-90px;top:-120px;background:radial-gradient(circle,rgba(255,190,59,.55),transparent 65%)}
-.examcard h3{font-size:28px;margin:0 0 6px;position:relative;z-index:1}
-.examcard p{margin:0 0 18px;opacity:.85;position:relative;z-index:1;max-width:560px}
-.examcard .opts{position:relative;z-index:1;display:flex;flex-wrap:wrap;gap:18px;align-items:flex-end}
-.examcard label.lbl{display:block;font-size:12px;font-weight:800;opacity:.75;margin-bottom:6px;letter-spacing:.03em}
-.seg{display:inline-flex;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.18);border-radius:12px;padding:3px;gap:2px;flex-wrap:wrap}
-.seg button{padding:7px 12px;border-radius:9px;font-weight:800;font-size:13px;color:#fff;opacity:.8}
-.seg button.on{background:#fff;color:#1b1f4b;opacity:1}
-.examcard .btn.pri{background:var(--accent);color:#1b1f4b;box-shadow:0 10px 24px -10px var(--accent)}
-
-/* ===== Page head ===== */
-.phead{padding:38px 0 18px}
-.crumbs{font-size:13px;font-weight:700;color:var(--muted);display:flex;gap:8px;align-items:center}
-.crumbs button{color:var(--muted);font-weight:700}.crumbs button:hover{color:var(--ink)}
-.phead h1{font-size:clamp(28px,4vw,44px);margin:10px 0 6px;line-height:1.2;letter-spacing:-.02em}
-.phead p{margin:0;color:var(--ink2);font-size:17px}
-.subtabs{display:inline-flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:14px;margin-top:20px;box-shadow:var(--shadow)}
-.subtabs button{padding:9px 18px;border-radius:10px;font-weight:800;font-size:14px;color:var(--ink2);display:inline-flex;align-items:center;gap:8px}
-.subtabs button.on{background:var(--c);color:#fff}
-[data-theme="dark"] .subtabs button.on{color:#0b0d1a}
-.subtabs svg{width:16px;height:16px}
-
-/* ===== Lesson ===== */
-.lesson{padding:10px 0 60px}
-.blk{background:var(--surface);border:1px solid var(--line);border-radius:22px;padding:26px;margin-bottom:18px;box-shadow:var(--shadow)}
-.blk>h2{display:flex;align-items:center;gap:12px;margin:0 0 6px;font-size:22px;line-height:1.35}
-.blk>h2 .n{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:15px;font-weight:800;background:color-mix(in srgb,var(--c) 14%,transparent);color:var(--c)}
-.blk>.sub{color:var(--muted);margin:0 0 18px;font-size:15px}
-.blk p{margin:0 0 12px}
-.term{font-weight:800;color:var(--c);direction:ltr;unicode-bidi:isolate}
-.k{font-weight:800}
-.g2,.g3,.g4{display:grid;gap:12px}
-.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
-@media (max-width:860px){.g3,.g4{grid-template-columns:repeat(2,1fr)}}
-@media (max-width:560px){.g2,.g3,.g4{grid-template-columns:1fr}}
-.tile{background:var(--surface2);border:1px solid var(--line);border-radius:16px;padding:16px;position:relative}
-.tile .ic{font-size:22px;line-height:1;margin-bottom:8px}
-.tile h4{margin:0 0 4px;font-size:16px;line-height:1.35}
-.tile h4 .en{color:var(--c)}
-.tile p{margin:0;font-size:14px;color:var(--ink2);line-height:1.6}
-.tile.hl{border-color:color-mix(in srgb,var(--c) 40%,var(--line));background:color-mix(in srgb,var(--c) 7%,var(--surface2))}
-.vsbox{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:stretch}
-@media (max-width:700px){.vsbox{grid-template-columns:1fr}.vsbox .vs{justify-self:center}}
-.vsbox .vs{align-self:center;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;font-weight:800;background:var(--ink);color:var(--bg);font-size:14px}
-.side{border-radius:18px;padding:20px;border:1.5px solid}
-.side.a{border-color:color-mix(in srgb,var(--s1) 40%,transparent);background:color-mix(in srgb,var(--s1) 7%,transparent)}
-.side.b{border-color:color-mix(in srgb,var(--sx) 40%,transparent);background:color-mix(in srgb,var(--sx) 7%,transparent)}
-.side h3{margin:0;font-size:20px}
-.side .q{font-size:15px;font-weight:800;margin:4px 0 12px;opacity:.9}
-.side.a h3,.side.a .q{color:var(--s1)}.side.b h3,.side.b .q{color:var(--sx)}
-ul.ck{list-style:none;padding:0;margin:0}
-ul.ck li{position:relative;padding-inline-start:26px;margin:6px 0;font-size:15px}
-ul.ck li::before{content:"";position:absolute;inset-inline-start:0;top:.55em;width:14px;height:14px;border-radius:5px;background:var(--c);opacity:.85;
-  -webkit-mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>') center/contain no-repeat;
-  mask:url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"><path d="M9 16.2 4.8 12l-1.4 1.4L9 19 21 7l-1.4-1.4z"/></svg>') center/contain no-repeat}
-.side.a ul.ck li::before{background:var(--s1)}.side.b ul.ck li::before{background:var(--sx)}
-.call{display:flex;gap:12px;padding:14px 16px;border-radius:14px;margin-top:14px;font-size:15px;border:1px dashed}
-.call .ci{font-size:20px;line-height:1.3;flex:none}
-.call.tip{background:color-mix(in srgb,var(--accent) 12%,transparent);border-color:color-mix(in srgb,var(--accent) 55%,transparent)}
-.call.warn{background:var(--bad-bg);border-color:color-mix(in srgb,var(--bad) 45%,transparent)}
-.call.mem{background:color-mix(in srgb,var(--brand2) 9%,transparent);border-color:color-mix(in srgb,var(--brand2) 45%,transparent)}
-.call b{font-weight:800}
-.steps{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;counter-reset:s}
-@media (max-width:860px){.steps{grid-template-columns:repeat(2,1fr)}}
-.step{background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px;position:relative}
-.step::before{counter-increment:s;content:counter(s);display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;font-weight:800;font-size:13px;margin-bottom:8px}
-[data-theme="dark"] .step::before{color:#0b0d1a}
-.step b{display:block;font-size:14px;line-height:1.35}
-.step b .en{color:var(--c)}
-.step span{display:block;font-size:13px;color:var(--ink2);margin-top:4px;line-height:1.5}
-.flow{display:flex;align-items:stretch;gap:8px;flex-wrap:wrap}
-.flow .fx{flex:1;min-width:140px;background:var(--surface2);border:1px solid var(--line);border-radius:14px;padding:14px;text-align:center}
-.flow .fx b{display:block}
-.flow .fx small{color:var(--ink2);font-size:13px}
-.flow .ar{align-self:center;color:var(--muted);font-weight:800}
-html[dir="rtl"] .flow .ar{transform:scaleX(-1)}
-table.cmp{width:100%;border-collapse:separate;border-spacing:0;font-size:14.5px;border:1px solid var(--line);border-radius:14px;overflow:hidden}
-table.cmp th,table.cmp td{padding:12px 14px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line)}
-table.cmp tr:last-child td{border-bottom:0}
-table.cmp thead th{background:var(--surface2);font-size:14px}
-table.cmp td:first-child{font-weight:800;white-space:nowrap;color:var(--ink2)}
-table.cmp .fs{color:var(--s1)}table.cmp .bp{color:var(--sx)}
-.tblwrap{overflow-x:auto}
-.mnemo{display:flex;gap:8px;flex-wrap:wrap;direction:ltr;justify-content:center;margin:6px 0 4px}
-.mnemo span{display:grid;place-items:center;min-width:54px;height:54px;padding:0 10px;border-radius:14px;background:var(--c);color:#fff;font-weight:800;font-size:24px;box-shadow:0 8px 18px -10px var(--c)}
-[data-theme="dark"] .mnemo span{color:#0b0d1a}
-.mnemo span small{font-size:10px;font-weight:700;display:block;line-height:1;margin-top:-6px;opacity:.9}
-.lights .tile{border-width:2px}
-.light-w{--c:#9aa3b5}.light-g{--c:#e0a100}.light-b{--c:#d63a4a}
-.lights .tile h4{color:var(--c)}
-.recap{background:linear-gradient(135deg,color-mix(in srgb,var(--c) 14%,var(--surface)),var(--surface));border:1.5px solid color-mix(in srgb,var(--c) 35%,var(--line))}
-.recap ol{margin:0;padding-inline-start:20px}
-.recap li{margin:6px 0}
-.cta{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;padding:22px 26px;border-radius:22px;background:var(--ink);color:var(--bg);margin-top:10px}
-.cta h3{margin:0;font-size:20px}
-.cta p{margin:2px 0 0;opacity:.75;font-size:14px}
-.cta .btn.pri{background:var(--accent);color:#16182b}
-.money{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:10px}
-@media (max-width:640px){.money{grid-template-columns:1fr}}
-.money div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
-.money b{display:block;font-size:20px;color:var(--c);direction:ltr}
-.money small{color:var(--muted);font-weight:700;font-size:12px}
-
-/* ===== Quiz ===== */
-.qz{display:grid;grid-template-columns:1fr 290px;gap:18px;padding:6px 0 60px;align-items:start}
-@media (max-width:960px){.qz{grid-template-columns:1fr}}
-.qbar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:14px}
-.filters{display:inline-flex;gap:4px;padding:4px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
-.filters button{padding:7px 12px;border-radius:9px;font-weight:800;font-size:13px;color:var(--ink2)}
-.filters button.on{background:var(--ink);color:var(--bg)}
-.qcard{background:var(--surface);border:1px solid var(--line);border-radius:24px;padding:28px;box-shadow:var(--shadow-lg);position:relative;overflow:hidden}
-.qcard .meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:16px}
-.qno{font-weight:800;font-size:14px;color:var(--muted)}
-.qno b{color:var(--ink);font-size:18px}
-.badge{font-size:12px;font-weight:800;padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 13%,transparent);color:var(--c)}
-.badge.gray{background:var(--surface2);color:var(--ink2);border:1px solid var(--line)}
-.qtext{font-size:21px;font-weight:700;line-height:1.55;margin:0 0 22px;direction:ltr;text-align:left;font-family:"Plus Jakarta Sans","Cairo",sans-serif}
-.opts2{display:grid;gap:10px}
-.opts2.tf{grid-template-columns:1fr 1fr}
-.opt{display:flex;align-items:center;gap:14px;width:100%;padding:15px 16px;border-radius:15px;border:1.5px solid var(--line);background:var(--surface2);
-  text-align:left;direction:ltr;font-size:16px;font-weight:600;transition:transform .15s,border-color .2s,background .2s;font-family:"Plus Jakarta Sans","Cairo",sans-serif}
-.opt:hover:not(:disabled){border-color:var(--c);transform:translateY(-1px)}
-.opt .L{flex:none;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-weight:800;font-size:14px;background:var(--surface);border:1px solid var(--line);color:var(--ink2)}
-.opt .tx{flex:1}
-.opt .ar-t{font-family:"Cairo",sans-serif;font-size:13px;color:var(--muted);font-weight:700;margin-inline-start:6px}
-.opts2.tf .opt{justify-content:center;padding:20px;font-size:18px;font-weight:800}
-.opts2.tf .opt .L{display:none}
-.opt:disabled{cursor:default}
-.opt.ok{border-color:var(--ok);background:var(--ok-bg)}
-.opt.ok .L{background:var(--ok);color:#fff;border-color:var(--ok)}
-.opt.bad{border-color:var(--bad);background:var(--bad-bg);animation:shake .4s}
-.opt.bad .L{background:var(--bad);color:#fff;border-color:var(--bad)}
-.opt.dim{opacity:.5}
-.opt .mk{flex:none;font-weight:800;font-size:18px}
-@keyframes shake{0%,100%{transform:translateX(0)}20%{transform:translateX(-6px)}40%{transform:translateX(6px)}60%{transform:translateX(-4px)}80%{transform:translateX(3px)}}
-.fb{margin-top:18px;border-radius:16px;padding:16px 18px;display:flex;gap:14px;align-items:flex-start;animation:pop .35s cubic-bezier(.2,.9,.3,1.3)}
-.fb.ok{background:var(--ok-bg);border:1px solid color-mix(in srgb,var(--ok) 40%,transparent)}
-.fb.bad{background:var(--bad-bg);border:1px solid color-mix(in srgb,var(--bad) 40%,transparent)}
-.fb .ico{flex:none;width:38px;height:38px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:20px}
-.fb.ok .ico{background:var(--ok)}.fb.bad .ico{background:var(--bad)}
-.fb h4{margin:0 0 2px;font-size:17px}
-.fb.ok h4{color:var(--ok)}.fb.bad h4{color:var(--bad)}
-.fb p{margin:0;font-size:15px;color:var(--ink)}
-.fb .right{direction:ltr;unicode-bidi:isolate;font-weight:800}
-@keyframes pop{from{opacity:0;transform:translateY(8px) scale(.98)}to{opacity:1;transform:none}}
-.qnav{display:flex;justify-content:space-between;align-items:center;margin-top:22px;gap:10px}
-.kbd{font-size:12px;color:var(--muted);font-weight:600}
-.kbd kbd{font-family:inherit;font-size:11px;font-weight:800;padding:2px 6px;border-radius:6px;border:1px solid var(--line2);background:var(--surface2);margin:0 2px}
-@media (max-width:640px){.kbd{display:none}.qcard{padding:20px}.qtext{font-size:18px}}
-.side-p{position:sticky;top:84px;display:grid;gap:14px}
-.pbox{background:var(--surface);border:1px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow)}
-.pbox h4{margin:0 0 12px;font-size:14px;color:var(--ink2);display:flex;justify-content:space-between}
-.score3{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;text-align:center}
-.score3 div{border-radius:12px;padding:8px 4px;background:var(--surface2);border:1px solid var(--line)}
-.score3 b{display:block;font-size:22px;line-height:1.2}
-.score3 small{font-size:11px;font-weight:800;color:var(--muted)}
-.score3 .o b{color:var(--ok)}.score3 .x b{color:var(--bad)}
-.dots{display:grid;grid-template-columns:repeat(8,1fr);gap:6px;max-height:300px;overflow:auto;padding:2px}
-.dot{aspect-ratio:1;border-radius:9px;font-size:12px;font-weight:800;display:grid;place-items:center;background:var(--surface2);border:1px solid var(--line);color:var(--ink2);transition:.15s}
-.dot:hover{border-color:var(--c)}
-.dot.ok{background:var(--ok);border-color:var(--ok);color:#fff}
-.dot.bad{background:var(--bad);border-color:var(--bad);color:#fff}
-.dot.cur{outline:2.5px solid var(--c);outline-offset:2px}
-.legend{display:flex;gap:12px;font-size:12px;color:var(--muted);font-weight:700;margin-top:10px;flex-wrap:wrap}
-.legend i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-inline-end:5px;vertical-align:middle}
-.toggle{display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:14px;font-weight:700;color:var(--ink2);padding:6px 0}
-.sw{width:42px;height:24px;border-radius:99px;background:var(--line2);position:relative;transition:.2s;flex:none}
-.sw::after{content:"";position:absolute;top:3px;inset-inline-start:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.3)}
-.sw.on{background:var(--c)}
-.sw.on::after{inset-inline-start:21px}
-.topprog{height:6px;background:var(--surface2);border-radius:99px;overflow:hidden;margin-bottom:14px}
-.topprog i{display:block;height:100%;background:var(--c);transition:width .4s}
-
-/* result */
-.result{background:var(--surface);border:1px solid var(--line);border-radius:26px;padding:34px;box-shadow:var(--shadow-lg);text-align:center}
-.ring{width:190px;height:190px;margin:0 auto 18px;position:relative}
-.ring svg{transform:rotate(-90deg)}
-.ring .v{position:absolute;inset:0;display:grid;place-items:center;align-content:center}
-.ring .v b{font-size:46px;line-height:1;font-weight:800}
-.ring .v small{color:var(--muted);font-weight:700;font-size:13px}
-.result h2{margin:0 0 4px;font-size:28px}
-.result p{color:var(--ink2);margin:0 0 20px}
-.result .row{justify-content:center}
-.review{margin-top:26px;text-align:start}
-.review h3{font-size:18px;margin:0 0 10px}
-.rv{border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-bottom:10px;background:var(--surface2)}
-.rv .qq{direction:ltr;text-align:left;font-weight:700;margin-bottom:6px}
-.rv .aa{font-size:14px;direction:ltr;text-align:left}
-.rv .aa .y{color:var(--bad);font-weight:800}.rv .aa .c{color:var(--ok);font-weight:800}
-.rv .ee{font-size:14px;color:var(--ink2);margin-top:6px}
-
-.confetti{position:fixed;inset:0;pointer-events:none;z-index:100;overflow:hidden}
-.confetti i{position:absolute;width:9px;height:14px;top:-20px;border-radius:2px;animation:fall linear forwards}
-@keyframes fall{to{transform:translateY(110vh) rotate(720deg)}}
-.toast{position:fixed;bottom:22px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:12px;font-weight:700;font-size:14px;z-index:90;animation:pop .3s}
-
-footer{padding:30px 0 40px;text-align:center;color:var(--muted);font-size:13px;border-top:1px solid var(--line);margin-top:20px}
-.fade{animation:fadeIn .35s ease}
-@keyframes fadeIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-ul.ck.no li::before{background:var(--bad);-webkit-mask:none;mask:none;content:"✕";color:var(--bad);background:none;font-size:13px;font-weight:800;top:.1em;width:auto;height:auto}
-
-
-.formula{direction:ltr;unicode-bidi:isolate;text-align:center;font-family:"Plus Jakarta Sans","Cairo",sans-serif;font-weight:800;font-size:clamp(17px,2.4vw,22px);padding:14px 16px;border-radius:14px;background:color-mix(in srgb,var(--c) 9%,var(--surface2));border:1.5px dashed color-mix(in srgb,var(--c) 45%,var(--line));color:var(--ink);margin:12px 0}
-.calc{direction:ltr;unicode-bidi:isolate;text-align:left;font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:13.5px;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;line-height:1.75;white-space:pre-wrap;margin-top:6px;color:var(--ink)}
-.calc .ans{color:var(--c);font-weight:800}
-
-.es{background:var(--surface);border:1px solid var(--line);border-radius:22px;margin-bottom:14px;box-shadow:var(--shadow);overflow:hidden}
-.es summary{list-style:none;cursor:pointer;padding:18px 22px;display:flex;gap:14px;align-items:center;font-weight:800;font-size:18px;direction:ltr;text-align:left}
-.es summary::-webkit-details-marker{display:none}
-.es summary::after{content:"+";margin-inline-start:auto;font-size:24px;color:var(--muted)}
-.es[open] summary::after{content:"\2212"}
-.es .qn{flex:none;padding:6px 12px;border-radius:10px;background:var(--accent);color:#16182b;font-weight:800}
-.es .bd{padding:0 22px 22px}
-.es table.cmp td ol{margin:0;padding-inline-start:20px}
-.es table.cmp td:last-child{direction:ltr;text-align:left}
-.ecard{--c:var(--sx);border-style:dashed;border-width:2px;margin-bottom:18px}
-
+  :root{
+    --bg:#f4f6fb; --card:#fff; --ink:#1b2333; --muted:#5b6577; --line:#e3e7ef;
+    --c1:#2563eb; --c2:#0d9488; --c3:#7c3aed; --c4:#ea580c; --c5:#db2777;
+    --up:#15803d; --down:#b91c1c; --neutral:#64748b;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font-family:'Cairo',Tahoma,sans-serif;background:var(--bg);color:var(--ink);line-height:1.6}
+  header{background:linear-gradient(135deg,#1e293b,#334155);color:#fff;padding:28px 20px 22px;text-align:center}
+  header h1{margin:0;font-size:clamp(20px,3.2vw,32px);font-weight:800}
+  header h1 span{display:block;font-size:.6em;font-weight:600;opacity:.8;direction:ltr}
+  .legend{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-top:14px;font-size:14px}
+  .legend b{background:rgba(255,255,255,.12);padding:4px 12px;border-radius:20px;font-weight:600}
+  .toolbar{max-width:1300px;margin:18px auto 0;padding:0 16px;display:flex;gap:10px;flex-wrap:wrap}
+  .toolbar input{flex:1;min-width:220px;padding:11px 14px;border:1px solid var(--line);border-radius:10px;font:inherit;font-size:15px;background:#fff}
+  .toolbar button{padding:10px 18px;border:0;border-radius:10px;font:inherit;font-weight:700;cursor:pointer;background:#1e293b;color:#fff}
+  .toolbar button.alt{background:#fff;color:#1e293b;border:1px solid var(--line)}
+  nav{max-width:1300px;margin:12px auto 0;padding:0 16px;display:flex;gap:8px;flex-wrap:wrap}
+  nav a{text-decoration:none;font-size:14px;font-weight:700;padding:6px 14px;border-radius:20px;color:#fff}
+  main{max-width:1300px;margin:18px auto 40px;padding:0 16px;display:grid;grid-template-columns:repeat(auto-fit,minmax(560px,1fr));gap:18px}
+  section{background:var(--card);border-radius:14px;box-shadow:0 2px 10px rgba(15,23,42,.06);overflow:hidden;border-top:5px solid var(--accent)}
+  .sec-head{padding:14px 18px 10px;display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+  .sec-head h2{margin:0;font-size:20px;color:var(--accent)}
+  .sec-head h2 small{direction:ltr;unicode-bidi:isolate;font-weight:700;color:var(--ink);opacity:.75;font-size:.8em;margin-inline-start:6px}
+  .sec-head p{margin:0;color:var(--muted);font-weight:600;font-size:14px}
+  table{width:100%;border-collapse:collapse;font-size:14.5px}
+  th{background:color-mix(in srgb,var(--accent) 10%,#fff);color:var(--accent);text-align:right;padding:9px 12px;font-weight:800;font-size:13.5px;border-bottom:1px solid var(--line)}
+  td{padding:10px 12px;border-bottom:1px solid var(--line);vertical-align:middle}
+  tr:last-child td{border-bottom:0}
+  tbody tr:hover{background:#fafbfe}
+  td.name{font-weight:800;direction:ltr;text-align:right;white-space:nowrap}
+  td.formula{direction:ltr;text-align:left;font-family:Consolas,'Courier New',monospace;font-size:13.5px;color:#0f172a}
+  td.formula code{background:#f1f5f9;padding:3px 8px;border-radius:6px;display:inline-block}
+  td.dir{text-align:center;white-space:nowrap}
+  .tag{display:inline-block;padding:2px 10px;border-radius:14px;font-weight:800;font-size:13px}
+  .up{background:#dcfce7;color:var(--up)}
+  .down{background:#fee2e2;color:var(--down)}
+  .neu{background:#e2e8f0;color:var(--neutral)}
+  .helper{background:#fffbeb;border-top:1px dashed #f59e0b;padding:10px 16px;font-size:13.5px}
+  .helper b{color:#b45309}
+  .helper div{direction:ltr;text-align:left;font-family:Consolas,monospace;margin-top:3px}
+  .helper div.rtl{direction:rtl;text-align:right;font-family:inherit}
+  tr.hide{display:none}
+  mark{background:#fde68a;padding:0 2px;border-radius:3px}
+  footer{text-align:center;color:var(--muted);font-size:13px;padding:0 0 30px}
+  @media (max-width:640px){
+    main{grid-template-columns:1fr}
+    table, thead, tbody, tr, td{display:block}
+    thead{display:none}
+    tbody tr{padding:10px 12px;border-bottom:1px solid var(--line)}
+    td{border:0;padding:3px 0}
+    td.name{white-space:normal}
+    td.dir{text-align:right}
+  }
+  @media print{
+    body{background:#fff}
+    header{background:#fff;color:#000;padding:8px}
+    .legend b{background:#eee}
+    .toolbar,nav{display:none}
+    main{grid-template-columns:1fr 1fr;gap:10px;margin:8px auto}
+    section{box-shadow:none;border:1px solid #ccc;break-inside:avoid}
+    table{font-size:11px} td,th{padding:5px 7px}
+    @page{size:A4 landscape;margin:8mm}
+  }
 </style>
 </head>
 <body>
-<div id="app"></div>
+
+<header>
+  <h1>ملخص النسب المالية الشامل <span>Financial Ratios Cheat Sheet</span></h1>
+  <div class="legend">
+    <b>↑ الأعلى أفضل</b>
+    <b>↓ الأقل أفضل</b>
+    <b>سوق / سياسة = حسب السوق أو سياسة الشركة</b>
+  </div>
+</header>
+
+<div class="toolbar">
+  <input id="q" type="search" placeholder="ابحث عن نسبة أو قانون... مثال: ROE أو Inventory أو السيولة">
+  <button onclick="window.print()">🖨️ طباعة / PDF</button>
+  <button class="alt" onclick="document.getElementById('q').value='';filter('')">مسح البحث</button>
+</div>
+
+<nav>
+  <a href="#s1" style="background:var(--c1)">1. السيولة</a>
+  <a href="#s2" style="background:var(--c2)">2. الكفاءة</a>
+  <a href="#s3" style="background:var(--c3)">3. الملاءة</a>
+  <a href="#s4" style="background:var(--c4)">4. الربحية و DuPont</a>
+  <a href="#s5" style="background:var(--c5)">5. نسب المساهمين</a>
+</nav>
+
+<main>
+
+<!-- 1. Liquidity -->
+<section id="s1" style="--accent:var(--c1)">
+  <div class="sec-head">
+    <h2>1. السيولة <small>(Liquidity)</small></h2>
+    <p>قدرة سداد الديون قصيرة الأجل</p>
+  </div>
+  <table>
+    <thead><tr><th>النسبة</th><th>القانون</th><th>المعنى ببساطة</th><th>اتجاه</th></tr></thead>
+    <tbody>
+      <tr><td class="name">Working Capital</td><td class="formula"><code>Current Assets − Current Liab.</code></td><td>فائض الفلوس بعد سداد الديون القصيرة</td><td class="dir"><span class="tag up">↑</span></td></tr>
+      <tr><td class="name">Current Ratio</td><td class="formula"><code>Current Assets / Current Liab.</code></td><td>قدرة سداد الديون القصيرة (أبطأ)</td><td class="dir"><span class="tag up">↑</span></td></tr>
+      <tr><td class="name">Quick Ratio</td><td class="formula"><code>Quick Assets / Current Liab.</code></td><td>قدرة سداد الديون القصيرة (أسرع)</td><td class="dir"><span class="tag up">↑</span></td></tr>
+    </tbody>
+  </table>
+  <div class="helper"><b>مساعد:</b> (بدون المخزون)
+    <div>Quick Assets = Cash + Marketable Sec. + Temp. Inv. + AR + Notes Rec.</div>
+  </div>
+</section>
+
+<!-- 2. Efficiency -->
+<section id="s2" style="--accent:var(--c2)">
+  <div class="sec-head">
+    <h2>2. الكفاءة <small>(Efficiency)</small></h2>
+    <p>سرعة التحصيل والمخزون واستغلال الأصول</p>
+  </div>
+  <table>
+    <thead><tr><th>النسبة</th><th>القانون</th><th>المعنى ببساطة</th><th>اتجاه</th></tr></thead>
+    <tbody>
+      <tr><td class="name">AR Turnover</td><td class="formula"><code>Net Sales / Avg Net AR</code></td><td>التحصيل من العملاء كام مرة في السنة</td><td class="dir"><span class="tag up">↑</span></td></tr>
+      <tr><td class="name">Days' Sales in AR</td><td class="formula"><code>Avg Net AR / Daily Net Sales</code></td><td>التحصيل في كام يوم في السنة</td><td class="dir"><span class="tag down">↓ أقل</span></td></tr>
+      <tr><td class="name">Inventory Turnover</td><td class="formula"><code>COGS / Avg Inventory</code></td><td>البضاعة بتتباع كام مرة في السنة</td><td class="dir"><span class="tag up">↑</span></td></tr>
+      <tr><td class="name">Days' Sales in Inv.</td><td class="formula"><code>Avg Inventory / Daily COGS</code></td><td>كام يوم عشان أخلص المخزون</td><td class="dir"><span class="tag down">↓ أقل</span></td></tr>
+      <tr><td class="name">Fixed Assets Turn.</td><td class="formula"><code>Net Sales / Avg Net Fixed Assets</code></td><td>استغلال الأصول الثابتة في المبيعات (طويل)</td><td class="dir"><span class="tag up">↑</span></td></tr>
+    </tbody>
+  </table>
+  <div class="helper"><b>مساعد:</b>
+    <div>Daily = Annual / 365 &nbsp;|&nbsp; Avg = (Beg + End) / 2</div>
+  </div>
+</section>
+
+<!-- 3. Solvency -->
+<section id="s3" style="--accent:var(--c3)">
+  <div class="sec-head">
+    <h2>3. الملاءة <small>(Solvency)</small></h2>
+    <p>قدرة سداد الديون والفوائد طويلة الأجل</p>
+  </div>
+  <table>
+    <thead><tr><th>النسبة</th><th>القانون</th><th>المعنى ببساطة</th><th>اتجاه</th></tr></thead>
+    <tbody>
+      <tr><td class="name">Fixed Assets / LT Liab.</td><td class="formula"><code>Net Fixed Assets / LT Liabilities</code></td><td>تغطية الأصول الثابتة للديون الطويلة</td><td class="dir"><span class="tag up">↑</span></td></tr>
+      <tr><td class="name">Liabilities to Equity</td><td class="formula"><code>Total Liab. / Stockholders' Equity</code></td><td>حجم الديون مقارنة بفلوس الملاك</td><td class="dir"><span class="tag down">↓ أقل</span></td></tr>
+      <tr><td class="name">Times Interest Earned</td><td class="formula"><code>(Inc. Before Tax + Int.) / Int. Exp.</code></td><td>الأرباح تغطي الفوائد كام مرة</td><td class="dir"><span class="tag up">↑</span></td></tr>
+    </tbody>
+  </table>
+</section>
+
+<!-- 4. Profitability & DuPont -->
+<section id="s4" style="--accent:var(--c4)">
+  <div class="sec-head">
+    <h2>4. الربحية و DuPont <small>(Profitability)</small></h2>
+    <p>هوامش الربح والعائد وتفكيك ROE</p>
+  </div>
+  <table>
+    <thead><tr><th>النسبة</th><th>القانون</th><th>المعنى ببساطة</th><th>اتجاه</th></tr></thead>
+    <tbody>
+      <tr><td class="name">Gross Profit Margin</td><td class="formula"><code>Gross Profit / Revenue</code></td><td>كفاءة الإنتاج (مجمل الربح من المبيعات)</td><td class="dir"><span class="tag up">↑</span></td></tr>
+      <tr><td class="name">Operating Margin</td><td class="formula"><code>Operating Income (EBIT) / Rev.</code></td><td>كفاءة التشغيل قبل الفوائد والضرائب</td><td class="dir"><span class="tag up">↑</span></td></tr>
+      <tr><td class="name">Net Profit Margin</td><td class="formula"><code>Net Income / Revenue</code></td><td>الربحية النهائية من كل جنيه مبيعات</td><td class="dir"><span class="tag up">↑</span></td></tr>
+      <tr><td class="name">Return on Assets (ROA)</td><td class="formula"><code>Net Income / Avg Total Assets</code></td><td>كفاءة الأصول في توليد صافي ربح</td><td class="dir"><span class="tag up">↑</span></td></tr>
+      <tr><td class="name">Return on Equity (ROE)</td><td class="formula"><code>Net Income / Avg Equity</code></td><td>عائد رأس مال الملاك والمساهمين</td><td class="dir"><span class="tag up">↑</span></td></tr>
+      <tr><td class="name">DuPont (ROE)</td><td class="formula"><code>Net Margin × Asset Turn. × Eq. Mult.</code></td><td>تفكيك ROE: ربحية × كفاءة × رافعة</td><td class="dir"><span class="tag up">↑</span></td></tr>
+    </tbody>
+  </table>
+  <div class="helper"><b>تفكيك DuPont:</b>
+    <div>ROA = PM × AT &nbsp;|&nbsp; AT = Revenue / Avg Assets</div>
+    <div>Equity Multiplier (EM) = Avg Assets / Avg Equity</div>
+  </div>
+</section>
+
+<!-- 5. Stockholders' -->
+<section id="s5" style="--accent:var(--c5)">
+  <div class="sec-head">
+    <h2>5. نسب المساهمين <small>(Stockholders')</small></h2>
+    <p>أداء وتسعير وتوزيعات السهم العادي</p>
+  </div>
+  <table>
+    <thead><tr><th>النسبة</th><th>القانون</th><th>المعنى ببساطة</th><th>اتجاه</th></tr></thead>
+    <tbody>
+      <tr><td class="name">EPS</td><td class="formula"><code>(Net Income − Pref. Div.) / Common Shares</code></td><td>ربح السهم: الشركة كسبت كام لكل سهم</td><td class="dir"><span class="tag up">↑</span></td></tr>
+      <tr><td class="name">P/E Ratio</td><td class="formula"><code>Market Price per Share / EPS</code></td><td>تسعير السهم: المستثمر بيدفع كام لكل ربح</td><td class="dir"><span class="tag neu">سوق</span></td></tr>
+      <tr><td class="name">Dividend Yield</td><td class="formula"><code>Dividends per Share / Market Price</code></td><td>عائد نقدي من التوزيعات مقارنة بالسعر</td><td class="dir"><span class="tag up">↑</span></td></tr>
+      <tr><td class="name">Dividend Payout</td><td class="formula"><code>Dividends per Share / EPS</code></td><td>نسبة الأرباح اللي اتوزعت من أرباح السهم</td><td class="dir"><span class="tag neu">سياسة</span></td></tr>
+      <tr><td class="name">Book Value / Share</td><td class="formula"><code>Total Equity / Common Shares</code></td><td>القيمة الدفترية اللي بتستند كل سهم</td><td class="dir"><span class="tag up">↑</span></td></tr>
+    </tbody>
+  </table>
+  <div class="helper"><b>مساعد:</b>
+    <div>Number of Shares = Total Common Stock / Par Value</div>
+    <div>Dividends per Share (DPS) = Total Common Dividends / Common Shares</div>
+  </div>
+</section>
+
+</main>
+
+<footer>ملخص النسب المالية — للمذاكرة والمراجعة</footer>
+
 <script>
-const RULES=[
-[/big four|grant thornton/,"الـ Big Four = Deloitte · PwC · EY (Ernst & Young) · KPMG. وGrant Thornton مش منهم.","Big Four: Deloitte, PwC, EY, KPMG."],
-[/three es/,"الـ 3 E’s للـ CPA: Education · Examination · Experience. (Employment مش منهم).","3 Es: Education, Examination, Experience."],
-[/stands for/,"اختصارات لازم تتحفظ: CPA · AICPA · PCAOB · IAASB · IFAC.","Memorize the acronyms."],
-[/primary responsibility for the fairness/,"الإدارة هي المسؤولة الأولى عن عدالة القوائم. المراجع بيبدي رأي بس.","Management is responsible; the auditor gives an opinion."],
-[/relationship (among|between)/,"Assurance (الأوسع) ← Attest جزء منها ← Auditing نوع من الـ Attest.","Assurance ⊃ Attest ⊃ Auditing."],
-[/best defines auditing/,"Auditing = تجميع وتقييم الأدلة عن معلومات مقارنةً بمعايير محددة.","Accumulating & evaluating evidence against criteria."],
-[/egypt|uniform cpa|cpa exam|computerized/,"امتحان الـ CPA بيجهزه ويصححه AICPA، ومتاح كمبيوتر عند الطلب. وفي مصر المشرف لازم يكون مسجل في وزارة المالية.","CPA exam: prepared by AICPA, computerized on demand."],
-[/forensic/,"Forensic = كشف ومنع الغش والفساد والاختلاس وغسيل الأموال.","Forensic = fraud, corruption, embezzlement."],
-[/operational/,"Operational = كفاءة وفعالية (Efficiency & Effectiveness) استخدام الموارد.","Operational = efficiency & effectiveness."],
-[/tax return|compliance audit/,"Compliance = الالتزام بالقوانين واللوائح (زي الإقرار الضريبي).","Compliance = laws & regulations (e.g. tax return)."],
-[/fair presentation|financial statement audit/,"Financial statement audit = رأي في عدالة الميزانية وقائمة الدخل والتدفقات النقدية.","Fair presentation of the financial statements."],
-[/internal auditors|lack of independence|government|gao|external auditors/,"External = مستقل وبيراجع قوائم الشركات. Internal = موظف عند الشركة (عيبه قلة الاستقلال). Government = زي GAO. Forensic = غش.","External independent; Internal lacks independence; GAO = government."],
-[/informative disclosure|reporting|opinion|follow gaap/,"Reporting standards: GAAP · consistency · adequate disclosure · expression of opinion.","Reporting standards."],
-[/field work|evidence|internal control|planning/,"Field work: planning & supervision · فهم الـ internal control · sufficient appropriate evidence.","Field work: planning, internal control, evidence."],
-[/general standard|independence standard|technical training|due professional/,"General: technical training · independence · due professional care.","General standards."],
-[/1947|10 generally|categor/,"الـ 10 GAAS اتصدروا 1947 وهما 3 فئات: General (3) · Field work (3) · Reporting (4).","10 GAAS, issued 1947."],
-[/ifac|international federation/,"IFAC منظمة عالمية لمهنة المحاسبة، والـ IAASB تابع ليها.","IFAC is the global accountancy body; IAASB operates under it."],
-[/iaasb|international auditing|international standards on auditing|outside the united states|\bisas?\b/,"IAASB (تحت IFAC) بيصدر ISAs وبتتطبق برا أمريكا.","IAASB issues ISAs, used outside the US."],
-[/asb|gaas|aicpa/,"AICPA’s ASB بيصدر GAAS (U.S. GAAS) للشركات الخاصة (private).","AICPA’s ASB issues GAAS for private entities."],
-[/pcaob|sarbanes|oversight board|public company accounting/,"PCAOB اتعمل بقانون SOX 2002: رقابة + معايير (auditing, attestation, QC) + inspections، على الـ public companies بس. مش بيحط GAAP.","PCAOB: SOX 2002, public companies only, no GAAP."],
-[/standards|quality|credibility|risk/,"المعايير = مقياس جودة أداء المراجع: جودة واتساق، مصداقية، تقييم مخاطر وغش، أخلاقيات والتزام قانوني.","Standards measure audit quality and build trust."]
-];
-const OVR={"s5-7":["الصح PCAOB بس مش موجود بين الاختيارات، فالإجابة None of the above.","PCAOB is the answer but isn’t listed."],"s5-8":["الصح IAASB بس مش موجود بين الاختيارات (فيه IASB بدلها)، فالإجابة None of the above.","IAASB isn’t listed (IASB is not it)."]};
-const B=(x)=>`<span class="en">${x}</span>`;
-const ESSAYS=[
-{q:"Define the Public Company Accounting Oversight Board (PCAOB) and explain its functions.",g:["اتعمل بقانون SOX 2002 يراقب مراجعي الشركات العامة الأمريكية ويحط معايير ويفتش على مكاتب المراجعة.","Created by SOX 2002 to oversee auditors of US public companies."],rows:[
-["التعريف","Definition","A nonprofit corporation / regulatory body established by the <b>Sarbanes-Oxley Act of 2002</b> in the United States to oversee the audits of public companies, protecting investors and furthering the public interest in informative, accurate and independent audit reports."],
-["الوظائف","Functions","<ol><li><b>Provides oversight</b> for auditors of public companies.</li><li><b>Establishes</b> auditing, attestation and quality control standards.</li><li><b>Performs inspections</b> of the quality control at registered audit firms.</li></ol>"],
-["النطاق","Scope","Its standards apply <b>only</b> to audits of <b>U.S. public companies</b> and other SEC registrants (including broker-dealers)."]]},
-{q:"Define the American Institute of Certified Public Accountants (AICPA) and explain its functions.",g:["جمعية مهنية خاصة للـ CPAs، والـ ASB بتاعها بيصدر GAAS للشركات الخاصة.","Private CPA association; its ASB issues GAAS."],rows:[
-["التعريف","Definition","A private professional association of over <b>400,000 CPAs in 145 countries</b>. Its Auditing Standards Board (ASB) develops <b>Generally Accepted Auditing Standards (GAAS)</b> used in audits of U.S. private entities."],
-["وظائف المعايير","Standard-setting","<ol><li>Auditing standards.</li><li>Preparation, compilation and review standards.</li><li>Other attestation standards.</li><li>Code of Professional Conduct.</li></ol>"],
-["وظائف تانية","Other functions","Prepares and grades the <b>CPA examination</b>, research and grants; publishes a variety of materials; provides seminars and continuing education."]]},
-{q:"Define the International Auditing and Assurance Standards Board (IAASB) and explain its functions.",g:["تابع لـ IFAC وبيصدر ISAs المطبقة برا أمريكا.","Under IFAC; issues ISAs used outside the US."],rows:[
-["التعريف","Definition","A standard-setting body under the <b>International Federation of Accountants (IFAC)</b>; the predominantly recognized international auditing standard setter <b>outside the United States</b>."],
-["الوظائف","Functions","<ol><li>Develops and issues <b>International Standards on Auditing (ISAs)</b>.</li><li>Works to improve <b>uniformity</b> of auditing practices and related services throughout the world.</li><li>Issues standards for <b>assurance engagements</b> and related services.</li></ol>"],
-["النطاق","Scope","ISAs apply to entities <b>outside the United States</b>."]]},
-{q:"List the three categories of GAAS and briefly describe each. (Section 4)",g:["الـ 10 GAAS: General 3 · Field work 3 · Reporting 4.","10 standards in 3 categories."],rows:[
-["General","General","Auditor qualities: adequate <b>technical training and proficiency</b>, <b>independence</b> in mental attitude, <b>due professional care</b>."],
-["Field work","Field work","Planning and gathering evidence: adequate <b>planning and supervision</b>, understanding of <b>internal control</b>, <b>sufficient appropriate evidence</b>."],
-["Reporting","Reporting","The audit report: <b>GAAP</b> conformity, consistency, <b>adequate disclosures</b>, and <b>expression of an opinion</b>."]]}
-];
-const SECTIONS=[
-{id:'s2',n:'02',c:'var(--s1)',title:{ar:'أساسيات المراجعة وأنواعها',en:'Auditing Basics & Types'},
- desc:{ar:'يعني إيه Auditing، الفرق بين Assurance وAttest، أنواع المراجعة، أنواع المراجعين، والـ CPA.',en:'What auditing is, assurance vs attest, types of audits and auditors, and the CPA.'},
- topics:['Definition','Assurance','4 Audit Types','Auditors','CPA'],
- lesson:(L)=>`
- <div class="blk"><h2><span class="n">1</span>${L('يعني إيه Auditing؟','What is auditing?')}</h2>
-  <div class="flow"><div class="fx"><b>🏢 ${L('الإدارة','Management')}</b><small>${L('بتجهز القوائم وهي المسؤولة عنها','Prepares the statements')}</small></div><div class="ar">→</div><div class="fx"><b>🔍 ${L('المراجع','Auditor')}</b><small>${L('بيجمع أدلة ويقيّمها','Collects & evaluates evidence')}</small></div><div class="ar">→</div><div class="fx"><b>📝 ${L('رأي','Opinion')}</b><small>${L('بيقول القوائم عادلة ولا لأ','Fair or not')}</small></div></div>
-  <div class="call mem"><span class="ci">🧠</span><div>${L('<b>Auditing</b> = تجميع وتقييم الأدلة عن معلومات مقارنةً بمعايير محددة. والمسؤول الأول عن عدالة القوائم هو <b>إدارة العميل</b> مش المراجع.','<b>Auditing</b> = accumulating & evaluating evidence about information against established criteria. <b>Client management</b> is responsible for the statements.')}</div></div></div>
- <div class="blk"><h2><span class="n">2</span>Assurance · Attest · Auditing</h2>
-  <div class="flow"><div class="fx"><b>Assurance</b><small>${L('الأوسع','Broadest')}</small></div><div class="ar">⊃</div><div class="fx"><b>Attest</b><small>${L('جزء من Assurance','Subset')}</small></div><div class="ar">⊃</div><div class="fx"><b>Auditing</b><small>${L('نوع من Attest','A type of attest')}</small></div></div>
-  <div class="call tip"><span class="ci">💡</span><div>${L('<b>Attestation</b> = الـ CPA بيقرر مدى الاعتماد على ادعاء (assertion) صادر من طرف تاني.','<b>Attestation</b>: the CPA reports on the reliability of another party’s assertion.')}</div></div></div>
- <div class="blk"><h2><span class="n">3</span>${L('أنواع المراجعة الـ 4','The 4 types of audit')}</h2>
-  <div class="g2"><div class="tile hl"><div class="ic">📊</div><h4>${B('Financial statement audit')}</h4><p>${L('عدالة الميزانية وقائمة الدخل والتدفقات النقدية.','Fair presentation of balance sheet, income & cash flows.')}</p></div>
-  <div class="tile"><div class="ic">📜</div><h4>${B('Compliance audit')}</h4><p>${L('الالتزام بقوانين ولوائح، زي مراجعة <b>الإقرار الضريبي</b>.','Laws & rules, e.g. auditing a <b>tax return</b>.')}</p></div>
-  <div class="tile"><div class="ic">⚙️</div><h4>${B('Operational audit')}</h4><p>${L('<b>كفاءة وفعالية</b> استخدام الموارد، زي قسم الكمبيوتر.','<b>Efficiency & effectiveness</b>, e.g. the computer department.')}</p></div>
-  <div class="tile"><div class="ic">🕵️</div><h4>${B('Forensic audit')}</h4><p>${L('فحص السجلات لاكتشاف <b>الفساد أو الغش</b>.','Records examined for <b>corruption or fraud</b>.')}</p></div></div></div>
- <div class="blk"><h2><span class="n">4</span>${L('أنواع المراجعين','Types of auditors')}</h2>
-  <div class="g4"><div class="tile"><h4>${B('External')}</h4><p>${L('مكاتب CPA، مستقلين، بيراجعوا القوائم التاريخية المنشورة.','CPA firms; independent; published historical statements.')}</p></div>
-  <div class="tile"><h4>${B('Internal')}</h4><p>${L('موظفين عند الشركة. عيبهم: <b>قلة الاستقلال</b>.','Employees; main weakness: <b>lack of independence</b>.')}</p></div>
-  <div class="tile"><h4>${B('Government')}</h4><p>${L('زي <b>GAO</b> بيراجع للكونجرس.','e.g. <b>GAO</b>, audits for Congress.')}</p></div>
-  <div class="tile"><h4>${B('Forensic')}</h4><p>${L('متخصص في الغش والاختلاس وغسيل الأموال.','Fraud, embezzlement, money laundering.')}</p></div></div></div>
- <div class="blk"><h2><span class="n">5</span>CPA & Big Four</h2>
-  <div class="mnemo"><span>Deloitte</span><span>PwC</span><span>EY</span><span>KPMG</span></div>
-  <div class="call warn"><span class="ci">🚫</span><div>${L('<b>Grant Thornton</b> مش من الـ Big Four.','<b>Grant Thornton</b> is NOT a Big Four firm.')}</div></div>
-  <div class="g3" style="margin-top:12px"><div class="tile hl"><h4>3 Es</h4><p>Education · Examination · Experience</p></div><div class="tile"><h4>CPA</h4><p>Certified Public Accountant</p></div><div class="tile"><h4>${L('الامتحان','The exam')}</h4><p>${L('بيجهزه AICPA، كمبيوتر عند الطلب. في مصر: الخبرة 3 سنين كحد أدنى تحت مشرف مسجل في وزارة المالية.','Prepared by AICPA, computerized. Egypt: min. 3 years supervised by a Ministry of Finance-registered accountant.')}</p></div></div></div>`},
-{id:'s3',n:'03',c:'var(--s2)',title:{ar:'معايير المراجعة والجهات المنظمة',en:'Auditing Standards & Bodies'},
- desc:{ar:'ليه المعايير مهمة، PCAOB وSOX، AICPA وIAASB، والاختصارات.',en:'Why standards matter, PCAOB & SOX, AICPA and IAASB, and the acronyms.'},
- topics:['Importance','PCAOB','SOX 2002','AICPA','IAASB'],
- lesson:(L)=>`
- <div class="blk"><h2><span class="n">1</span>${L('ليه المعايير مهمة؟','Why standards matter')}</h2>
-  <p>${L('معايير المراجعة هي <b>الدليل ومقياس جودة أداء المراجع</b>:','Standards are the <b>guideline and measure of the auditor’s quality</b>:')}</p>
-  <div class="g3"><div class="tile"><div class="ic">✅</div><h4>${L('جودة واتساق','Quality & consistency')}</h4></div><div class="tile"><div class="ic">🤝</div><h4>${L('مصداقية وثقة','Credibility & trust')}</h4></div><div class="tile"><div class="ic">🚨</div><h4>${L('تقييم مخاطر وكشف غش','Risk assessment & fraud')}</h4></div><div class="tile"><div class="ic">⚖️</div><h4>${L('أخلاقيات واستقلال','Ethics & independence')}</h4></div><div class="tile"><div class="ic">📑</div><h4>${L('التزام قانوني','Legal compliance')}</h4></div></div>
-  <div class="call warn"><span class="ci">🚫</span><div>${L('<b>مش</b> من المعايير: الميزانيات السنوية، التوظيف، أو حساب ضريبة موظفي العميل.','NOT standards’ role: budgets, hiring, employees’ tax liability.')}</div></div></div>
- <div class="blk"><h2><span class="n">2</span>${L('3 جهات لازم تفرق بينهم','3 bodies to tell apart')}</h2>
-  <div class="tblwrap"><table class="cmp"><thead><tr><th></th><th>PCAOB</th><th>AICPA (ASB)</th><th>IAASB</th></tr></thead><tbody>
-  <tr><td>${L('إيه هو','What')}</td><td>${L('هيئة رقابة، اتعملت بقانون <b>SOX 2002</b>','Regulator created by <b>SOX 2002</b>')}</td><td>${L('جمعية مهنية خاصة للـ CPAs','Private CPA association')}</td><td>${L('تابع لـ <b>IFAC</b>','Under <b>IFAC</b>')}</td></tr>
-  <tr><td>${L('بيصدر','Issues')}</td><td>Auditing · Attestation · QC</td><td>GAAS</td><td>ISAs</td></tr>
-  <tr><td>${L('بتتطبق على','Applies to')}</td><td>${L('شركات أمريكا العامة بس','US public companies only')}</td><td>${L('الشركات الخاصة في أمريكا','US private entities')}</td><td>${L('برا أمريكا','Outside the US')}</td></tr></tbody></table></div></div>
- <div class="blk"><h2><span class="n">3</span>PCAOB</h2>
-  <div class="g3"><div class="tile"><h4>1. Oversight</h4><p>${L('رقابة على مراجعي الشركات العامة','Oversees auditors of public companies')}</p></div><div class="tile"><h4>2. Standards</h4><p>Auditing · Attestation · Quality control</p></div><div class="tile"><h4>3. Inspections</h4><p>${L('بيفتش على جودة مكاتب المراجعة','Inspects audit firms’ quality control')}</p></div></div>
-  <div class="call warn"><span class="ci">🚫</span><div>${L('<b>مش</b> وظيفته يحط GAAP أو IFRS (دول معايير محاسبة).','It does <b>not</b> set GAAP/IFRS (accounting standards).')}</div></div></div>
- <div class="blk"><h2><span class="n">4</span>${L('الاختصارات','Acronyms')}</h2>
-  <div class="g2"><div class="tile"><h4>PCAOB</h4><p>Public Company Accounting Oversight Board</p></div><div class="tile"><h4>AICPA</h4><p>American Institute of Certified Public Accountants</p></div><div class="tile"><h4>IAASB</h4><p>International Auditing and Assurance Standards Board</p></div><div class="tile"><h4>IFAC</h4><p>International Federation of Accountants</p></div></div></div>`},
-{id:'s4',n:'04',c:'var(--s4)',title:{ar:'IFAC وISA وGAAS',en:'IFAC, ISAs & GAAS'},
- desc:{ar:'سلسلة IFAC ← IAASB ← ISAs، معايير AICPA، ونطاق PCAOB، والـ 10 GAAS.',en:'IFAC → IAASB → ISAs, AICPA standards, PCAOB scope and the 10 GAAS.'},
- topics:['IFAC','ISAs','ASB','GAAS','10 Standards'],
- lesson:(L)=>`
- <div class="blk"><h2><span class="n">1</span>${L('السلسلة الدولية','The international chain')}</h2>
-  <div class="flow"><div class="fx"><b>IFAC</b><small>${L('منظمة عالمية للمهنة','Global accountancy body')}</small></div><div class="ar">→</div><div class="fx"><b>IAASB</b><small>${L('تابع ليها','Operates under it')}</small></div><div class="ar">→</div><div class="fx"><b>ISAs</b><small>${L('معايير دولية، برا أمريكا','International, outside the US')}</small></div></div></div>
- <div class="blk"><h2><span class="n">2</span>US vs International</h2>
-  <div class="vsbox"><div class="side a"><h3 class="en">🇺🇸 US</h3><div class="q">PCAOB · AICPA</div><ul class="ck"><li>${L('<b>PCAOB</b>: شركات أمريكا العامة بس','<b>PCAOB</b>: US public companies only')}</li><li>${L('<b>ASB</b> ← GAAS للشركات الخاصة','<b>ASB</b> → GAAS for private entities')}</li></ul></div><div class="vs">VS</div>
-  <div class="side b"><h3 class="en">🌍 International</h3><div class="q">IAASB</div><ul class="ck"><li>${L('<b>ISAs</b> بتتطبق <b>برا</b> أمريكا','<b>ISAs</b> apply <b>outside</b> the US')}</li><li>${L('بيصدرها IAASB','Issued by IAASB')}</li></ul></div></div>
-  <div class="call tip"><span class="ci">💡</span><div>${L('فخ: <b>ISAs مش بتتطبق جوه أمريكا بس</b> غلط! هي برا أمريكا.','Trap: ISAs are <b>not</b> US-only; they apply outside the US.')}</div></div></div>
- <div class="blk"><h2><span class="n">3</span>${L('الـ 10 GAAS (اتصدروا 1947)','The 10 GAAS (issued 1947)')}</h2>
-  <div class="g3"><div class="tile hl"><h4>General (3)</h4><p>Technical training · Independence · Due professional care</p></div><div class="tile hl"><h4>Field work (3)</h4><p>Planning & supervision · Internal control · Evidence</p></div><div class="tile hl"><h4>Reporting (4)</h4><p>GAAP · Consistency · Disclosure · Opinion</p></div></div>
-  <div class="call warn"><span class="ci">🚫</span><div>${L('<b>GAAS</b> = معايير مراجعة. <b>GAAP</b> = مبادئ محاسبة. و"Standards of Accounting" مش فئة من الـ GAAS.','<b>GAAS</b> = auditing; <b>GAAP</b> = accounting. “Standards of Accounting” is not a GAAS category.')}</div></div></div>`},
-{id:'s5',n:'05',c:'var(--s5)',title:{ar:'مراجعة شاملة',en:'Final Review'},
- desc:{ar:'ملخص سريع لكل حاجة + أهم الفخاخ.',en:'A quick cheat sheet and the biggest traps.'},
- topics:['Cheat sheet','Traps','Mixed'],
- lesson:(L)=>`
- <div class="blk"><h2><span class="n">1</span>${L('الملخص السريع','Cheat sheet')}</h2>
-  <div class="tblwrap"><table class="cmp"><thead><tr><th></th><th>${L('بيعمل إيه','Role')}</th><th>${L('بيصدر','Issues')}</th></tr></thead><tbody>
-  <tr><td>PCAOB</td><td>${L('رقابة + inspections (SOX 2002)','Oversight + inspections (SOX 2002)')}</td><td>Auditing · Attestation · QC</td></tr>
-  <tr><td>AICPA</td><td>${L('جمعية CPAs + امتحان CPA','CPA association + CPA exam')}</td><td>GAAS (ASB)</td></tr>
-  <tr><td>IAASB</td><td>${L('تابع لـ IFAC','Under IFAC')}</td><td>ISAs</td></tr></tbody></table></div></div>
- <div class="blk recap"><h2><span class="n">2</span>${L('أهم الفخاخ','Top traps')}</h2><ol>
-  <li>${L('Grant Thornton مش Big Four، وEmployment مش من الـ 3 Es.','Grant Thornton isn’t Big Four; Employment isn’t a CPA “E”.')}</li>
-  <li>${L('المسؤول عن القوائم هو الإدارة.','Management is responsible for the statements.')}</li>
-  <li>${L('PCAOB للشركات العامة بس ومش بيحط GAAP.','PCAOB: public companies only, no GAAP.')}</li>
-  <li>${L('IAASB مش IASB. وISAs برا أمريكا.','IAASB ≠ IASB; ISAs are outside the US.')}</li>
-  <li>${L('لو الإجابة الصح مش مكتوبة، اختار None of the above.','If the true answer isn’t listed, choose None of the above.')}</li></ol></div>`}
-];
-
-const QUESTIONS={"s2": [{"t": "mc", "q": "The Big Four firms include all EXCEPT:", "o": ["Deloitte", "KPMG", "Ernst & Young", "Grant Thornton"], "a": 3}, {"t": "mc", "q": "Which of the following is NOT one of the \"Three Es\" for CPA certification?", "o": ["Education", "Examination", "Experience", "Employment"], "a": 3}, {"t": "mc", "q": "An operational audit focuses mainly on:", "o": ["Fraud detection and deterrence", "Financial position", "Efficiency and effectiveness", "None of the previous."], "a": 2}, {"t": "mc", "q": "Which of the following best defines auditing?", "o": ["Recording and summarizing business transactions", "The accumulation and evaluation of evidence about information against established criteria", "Preparing and presenting financial statements", "None of the previous."], "a": 1}, {"t": "mc", "q": "CPA stands for", "o": ["Certified Professional Auditor", "Certified Public Accountant", "Chartered Public Advisor", "Certified Private Accountant"], "a": 1}, {"t": "mc", "q": "AICPA stands for", "o": ["American Institute of Certified Public Accountants", "Association of Independent Certified Professional Auditors", "American International Council of Professional Accountants", "Accounting Institute for Chartered Public Auditors"], "a": 0}, {"t": "mc", "q": "Which of the following has primary responsibility for the fairness of the representations made in financial statements?", "o": ["Client’s management", "Independent auditor.", "Audit committee.", "American Institute of Certified Public Accountants"], "a": 0}, {"t": "mc", "q": "Internal auditors ( )", "o": ["must be independent of the entity that employs them", "generally report to the accounting department", "are employed by all types of organizations", "must be CPAs"], "a": 2}, {"t": "mc", "q": "In a financial statement audit, the auditor ( )", "o": ["gathers evidence to determine whether the statements contain material errors or other misstatements", "must have a thorough understanding of the entity and its environment.", "determines whether the financial statements are stated in accordance with specified criteria", "all of the above"], "a": 3}, {"t": "mc", "q": "Which of the following best describes the relationship between auditing and attestation engagements?", "o": ["Auditing is a subset of attestation engagements that focuses on the certification of financial statements.", "Attestation is a subset of auditing that provides lower assurance than that provided by an audit engagement.", "Auditing is a subset of attestation engagements that focuses on providing clients with advice and decision support.", "Attestation is a subset of auditing that improves the quality of information or its context for decision makers."], "a": 0}, {"t": "mc", "q": "Which type of audit is characterized by determining the fair presentation of a company’s balance sheet, income statement, and statement of cash flows?", "o": ["Compliance audit", "Financial statement audit", "Operational audit", "Forensic audit"], "a": 1}, {"t": "mc", "q": "Which type of audit involves examining financial records to determine if any corruption or fraud have occurred?", "o": ["Compliance audit", "Financial statement audit", "Operational audit", "Forensic audit"], "a": 3}, {"t": "mc", "q": "Which type of audit involves evaluating a department (like computer services) in terms of the efficient and effective use of corporate resources?", "o": ["Compliance audit", "Financial statement audit", "Operational audit", "Forensic audit"], "a": 2}, {"t": "mc", "q": "Auditing the tax return of a real estate development company is an example of which type of audit?", "o": ["Compliance audit", "Financial statement audit", "Operational audit", "Forensic audit"], "a": 0}, {"t": "mc", "q": "What is the major associated with Internal Auditors compared to CPA firms (External Auditors)?", "o": ["Lack of experience in compliance auditing.", "Lack of independence.", "Inability to evaluate computer systems.", "Working only at the local level."], "a": 1}, {"t": "mc", "q": "Which type of auditor is a specialist in fraud detection, investigation, and prevention", "o": ["External Auditors.", "Internal Auditors.", "Forensic Auditors.", "Government Auditors."], "a": 2}, {"t": "mc", "q": "Which entity conducts audits and investigations for Congress, and is an example of a Government Auditor?", "o": ["Certified Public Accounting firms.", "GAO (Government Accountability Office).", "The Chief Executive Officer (CEO) of a company.", "The Association of Certified Fraud Examiners (ACFE)."], "a": 1}, {"t": "mc", "q": "Which auditor’s primary responsibility is to audit the published historical financial statements of publicly traded companies?", "o": ["Internal Auditors", "Forensic Auditors", "External Auditors", "Government Auditors"], "a": 2}, {"t": "mc", "q": "A specialist who is primarily called in to investigate embezzlement and money laundering is known as a", "o": ["Internal Auditor", "CPA Auditor", "Forensic Auditor", "Operational Auditor"], "a": 2}, {"t": "mc", "q": "The Uniform CPA Examination is prepared and graded by which organization?", "o": ["The Government Accountability Office", "The Association of Certified Fraud Examiners", "The American Institute of Certified Public Accountants", "The Financial Accounting Standards Board"], "a": 2}, {"t": "mc", "q": "The CPA exam is described as being:", "o": ["Computerized and given on demand.", "Paper-based and given annually.", "Administered only once a year at designated centers.", "Graded by individual state boards of accountancy."], "a": 0}, {"t": "mc", "q": "To satisfy the practical experience requirement for a licensed CPA in Egypt, the supervisor must be a licensed public accountant registered with which entity?", "o": ["The Central Bank of Egypt.", "The Egyptian Stock Exchange.", "The Ministry of Commerce.", "The Ministry of Finance."], "a": 3}], "s3": [{"t": "mc", "q": "Auditing standards serve as guidelines and measures of the:", "o": ["Stock market performance of the audited entity.", "Efficiency of the client’s internal controls.", "Quality of the auditor’s performance.", "Total revenue generated by the auditing firm."], "a": 2}, {"t": "mc", "q": "Which of the following activities is the importance of professional standards?", "o": ["Setting annual budgets for client companies.", "Risk Assessment and Fraud Detection.", "Hiring new staff for the client’s accounting department.", "Determining the tax liability for a client’s employees."], "a": 1}, {"t": "mc", "q": "Which of the following is not the importance of auditing standards;", "o": ["Enhancing Credibility and Trust in Financial Reporting.", "Enhancing Ethical Conduct and Independence.", "Assisting Compliance with Legal and Regulatory Requirements.", "Determining the tax liability for a client’s employees."], "a": 3}, {"t": "mc", "q": "Which organization sets auditing standards and is represented by the acronym IAASB?", "o": ["American Institute of Certified Public Accountants", "Public Company Accounting Oversight Board", "International Auditing and Assurance Standards Board", "Federal Accounting Standards Board"], "a": 2}, {"t": "mc", "q": "which body is primarily responsible for setting auditing standards for publicly traded companies?", "o": ["AICPA", "PCAOB", "IAASB", "SEC"], "a": 1}, {"t": "mc", "q": "What is the foundational U.S. law that established the Public Company Accounting Oversight Board (PCAOB)?", "o": ["The Securities Exchange Act of 1934.", "The Financial Services Modernization Act of 1999.", "The Sarbanes-Oxley Act of 2002.", "The Dodd-Frank Act of 2010."], "a": 2}, {"t": "mc", "q": "The PCAOB is responsible for establishing all of the following types of standards EXCEPT:", "o": ["Auditing standards.", "Attestation standards.", "Quality control standards.", "Financial Accounting Standards (GAAP/IFRS)."], "a": 3}, {"t": "mc", "q": "Which of the following is NOT a stated function of the Public Company Accounting Oversight Board ?", "o": ["Performing inspections of the quality control at audit firms.", "Establishing auditing standards for public company audits.", "Providing oversight for auditors of public companies.", "Setting Generally Accepted Accounting Principles (GAAP) for public companies."], "a": 3}, {"t": "mc", "q": "When the PCAOB performs inspections of the quality control at audit firms, the ultimate goal is to enhance the audit quality for which sector?", "o": ["Private Businesses", "Government Agencies", "Public Companies", "Non-profit Organizations"], "a": 2}, {"t": "mc", "q": "PCAOB stands for:", "o": ["Public Company Auditing Outreach Bureau", "Private Corporate Accounting Outcome Board", "Public Company Accounting Oversight Board", "Professional Certification and Auditing Obligations Body"], "a": 2}, {"t": "mc", "q": "AICPA stands for:", "o": ["Association for International Certified Professional Accountants", "American Institute of Certified Public Accountants", "Auditing and Internal Controls Professional Association", "Accounting Information and Compliance Procedures Authority"], "a": 1}, {"t": "mc", "q": "IAASB stands for:", "o": ["Internal Accounting and Audit Standards Bureau", "Independent Auditing and Accountability Standards Board", "International Association for Assurance and Standards Body", "International Auditing and Assurance Standards Board"], "a": 3}], "s4": [{"t": "mc", "q": "The IAASB operates under which international organization?", "o": ["AICPA", "IFAC (International Federation of Accountants)", "PCAOB", "IASB"], "a": 1}, {"t": "mc", "q": "IFAC stands for:", "o": ["International Federation of Accountants", "Internal Finance and Accounting Committee", "International Fiscal Advisory Council", "Institute for Accounting Control"], "a": 0}, {"t": "mc", "q": "The IFAC is best described as:", "o": ["A global organization for the accountancy profession", "A U.S. accounting authority", "A private auditing firm", "A financial advisory board"], "a": 0}, {"t": "mc", "q": "The International Standards on Auditing (ISAs) are issued by:", "o": ["AICPA", "PCAOB", "IAASB", "IFRS Foundation"], "a": 2}, {"t": "mc", "q": "What is the main responsibility of the IAASB?", "o": ["Preparing company financial statements", "Developing International Standards on Auditing (ISAs)", "Issuing tax regulations", "Setting accounting standards for public companies"], "a": 1}, {"t": "mc", "q": "The IAASB is primarily recognized as the international standard setter for auditing:", "o": ["Inside the United States", "Outside the United States", "Only in Europe", "In private companies only"], "a": 1}, {"t": "mc", "q": "Which of the following is not true about ISAs?", "o": ["They are international auditing standards", "They are issued by IAASB", "They apply only inside the United States", "They provide guidance for external auditors"], "a": 2}, {"t": "mc", "q": "The auditing standards issued by the PCAOB apply to:", "o": ["All companies worldwide", "Only U.S. public companies", "Only private companies", "Nonprofit organizations"], "a": 1}, {"t": "mc", "q": "The standards issued by the ASB are called:", "o": ["International Standards on Auditing (ISAs)", "Internal Audit Regulations", "Generally Accepted Accounting Principles (GAAP)", "Statements on Auditing Standards (SASs)"], "a": 3}, {"t": "mc", "q": "The AICPA auditing standards are also known as:", "o": ["U.S. GAAS", "IFRS", "ISAs", "PCAOB Rules"], "a": 0}, {"t": "mc", "q": "Which group primarily uses the AICPA auditing standards?", "o": ["Public companies", "Private companies and other entities", "Government agencies only", "International firms"], "a": 1}, {"t": "mc", "q": "The International Standards on Auditing (ISAs) apply to:", "o": ["U.S. public companies", "Private entities in the U.S.", "Government agencies only", "Entities outside the United States"], "a": 3}, {"t": "mc", "q": "The 10 Generally Accepted Auditing Standards (GAAS) were first issued in:", "o": ["1932", "1947", "1956", "1965"], "a": 1}, {"t": "mc", "q": "Which of the following is not a category of the 10 GAAS?", "o": ["General Standards", "Standards of Field Work", "Standards of Reporting", "Standards of Accounting"], "a": 3}, {"t": "mc", "q": "Which of the following is not part of the General Standards?", "o": ["Independence", "Due professional care", "Planning and supervision", "Technical training and proficiency"], "a": 2}, {"t": "mc", "q": "Which category includes obtaining an understanding of internal control?", "o": ["General Standards", "Standards of Field Work", "Standards of Reporting", "Ethical Standards"], "a": 1}, {"t": "mc", "q": "Which standard requires the auditor to state whether financial statements follow GAAP?", "o": ["Field Work", "General", "Reporting", "Ethical"], "a": 2}, {"t": "mc", "q": "Which of the following is part of the Reporting Standards?", "o": ["Independence", "Understanding internal control", "Expression of opinion", "Due professional care"], "a": 2}, {"t": "mc", "q": "The predominantly recognized international auditing standard setter outside the United States is?", "o": ["American Institute of Certified Public Accountants.", "Financial Accounting Standards Board.", "International Auditing and Assurance Standards Board.", "Public Company Accounting Oversight Board."], "a": 2}, {"t": "mc", "q": "A board established by the Sarbanes-Oxley Act of 2002 to provide oversight of accounting firms?", "o": ["Auditing Standards Board.", "Public Company Accounting Oversight Board.", "International Federation of Accountants.", "American Institute of Certified Public Accountants."], "a": 1}, {"t": "mc", "q": "Standards issued by the Public Company Accounting Oversight Board must be followed by CPAs who audit?", "o": ["Both private and public companies.", "Public companies only.", "Private companies, public companies, and nonprofit entities.", "Private companies only."], "a": 1}, {"t": "mc", "q": "Which organization is responsible for issuing international auditing standards?", "o": ["AICPA.", "PCAOB.", "IAASB.", "FASB."], "a": 2}, {"t": "mc", "q": "Auditing standards issued by the AICPA’s Auditing Standards Board (ASB)?", "o": ["Code of Professional Conduct.", "Generally accepted accounting principles (GAAP).", "Generally accepted auditing standards (GAAS).", "None of the previous."], "a": 2}, {"t": "mc", "q": "Guidelines for and measures of the quality of the auditor’s performance are provided by:", "o": ["Auditing standards.", "Professional ethics.", "Accounting principles.", "Internal control policies."], "a": 0}], "s5": [{"t": "mc", "q": "The organization that is responsible for providing oversight for auditors of public companies is called the:", "o": ["Auditing Standards Board", "American Institute of Certified Public Accountants", "Public Oversight Board", "Public Company Accounting Oversight Board (PCAOB)"], "a": 3}, {"t": "mc", "q": "Standards issued by the Public Company Accounting Oversight Board must be followed by CPAs who audit:", "o": ["Both private and public companies", "Public companies only", "Private companies, public companies, and nonprofit entities", "Private companies only"], "a": 1, "g": "s4-20"}, {"t": "mc", "q": "Which organization is responsible for issuing international auditing standards?", "o": ["AICPA", "PCAOB", "IAASB", "FASB"], "a": 2, "g": "s4-21"}, {"t": "mc", "q": "Which standard ensures that informative disclosures in the financial statements are reasonably adequate?", "o": ["General Standard", "Standard of Field Work", "Standard of Reporting", "Independence Standard"], "a": 2}, {"t": "mc", "q": "The requirement that the auditor obtain sufficient appropriate evidence relates to which category of standards?", "o": ["General Standard", "Standard of Field Work", "Standard of Reporting", "Independence Standard"], "a": 1}, {"t": "mc", "q": "Which of the following best describes the general character of the three standards classified as standards of field work?", "o": ["Auditor competence, independence, and professional care", "Criteria for auditor report content and footnote disclosures", "Criteria for audit planning and evidence gathering", "Need to maintain independence of mental attitude in all matters"], "a": 2}, {"t": "mc", "q": "Auditing standards issued by the AICPA’s Auditing Standards Board (ASB) are called:", "o": ["Code of Professional Conduct", "Generally Accepted Accounting Principles (GAAP)", "International Standards on Auditing (ISA)", "Generally Accepted Auditing Standards (GAAS)"], "a": 3, "g": "s4-22"}, {"t": "mc", "q": "A board established by the Sarbanes-Oxley Act of 2002 to provide oversight of accounting firms is:", "o": ["AICPA", "IAASB", "International Federation of Accountants (IFAC)", "None of the above"], "a": 3, "g": "s4-19"}, {"t": "mc", "q": "Which entity is the predominantly recognized international auditing standard setter outside the United States?", "o": ["AICPA", "IASB (International Accounting Standards Board)", "PCAOB", "None of the above"], "a": 3, "g": "s4-18"}, {"t": "mc", "q": "Professional standards in auditing are important because they help in:", "o": ["Ensuring audit quality and consistency", "Enhancing credibility and trust in financial reporting", "Strengthening risk assessment and fraud detection", "All of the above"], "a": 3}, {"t": "mc", "q": "Which of these organizations has the responsibility to perform inspections of auditors of public companies?", "o": ["AICPA", "IAASB", "PCAOB (Public Company Accounting Oversight Board)", "None of the above"], "a": 2}, {"t": "mc", "q": "The 10 Generally Accepted Auditing Standards (GAAS) were first issued in:", "o": ["1932", "1947", "1956", "1965"], "a": 1, "g": "s4-12"}, {"t": "mc", "q": "Which of the following is not a category of the 10 GAAS?", "o": ["General Standards", "Standards of Field Work", "Standards of Reporting", "Standards of Accounting"], "a": 3, "g": "s4-13"}, {"t": "mc", "q": "Which of the following is not part of the General Standards?", "o": ["Independence", "Due professional care", "Planning and supervision", "Technical training and proficiency"], "a": 2, "g": "s4-14"}, {"t": "mc", "q": "Which category includes obtaining an understanding of internal control?", "o": ["General Standards", "Standards of Field Work", "Standards of Reporting", "Ethical Standards"], "a": 1, "g": "s4-15"}, {"t": "mc", "q": "Which standard requires the auditor to state whether financial statements follow GAAP?", "o": ["Field Work", "General", "Reporting", "Ethical"], "a": 2, "g": "s4-16"}, {"t": "mc", "q": "Which of the following is part of the Reporting Standards?", "o": ["Independence", "Understanding internal control", "Expression of opinion", "Due professional care"], "a": 2, "g": "s4-17"}, {"t": "mc", "q": "The predominantly recognized international auditing standard setter outside the United States is?", "o": ["American Institute of Certified Public Accountants.", "Financial Accounting Standards Board.", "International Auditing and Assurance Standards Board.", "Public Company Accounting Oversight Board."], "a": 2, "g": "s4-18"}, {"t": "mc", "q": "A board established by the Sarbanes-Oxley Act of 2002 to provide oversight of accounting firms?", "o": ["Auditing Standards Board.", "Public Company Accounting Oversight Board.", "International Federation of Accountants.", "American Institute of Certified Public Accountants."], "a": 1, "g": "s4-19"}, {"t": "mc", "q": "Guidelines for and measures of the quality of the auditor’s performance are provided by:", "o": ["Auditing standards.", "Professional ethics.", "Accounting principles.", "Internal control policies."], "a": 0, "g": "s4-23"}]};
-Object.values(QUESTIONS).forEach(a=>a.forEach(q=>{q.ex={ar:'الإجابة الصح مذكورة فوق، وراجع الشرح لو محتاج تفاصيل.',en:'See the lesson for details.'};const tx=(q.q+' | '+q.o[q.a]).toLowerCase();const r=RULES.find(x=>x[0].test(tx));if(r)q.ex={ar:r[1],en:r[2]}}));
-Object.keys(QUESTIONS).forEach(k=>QUESTIONS[k].forEach((q,i)=>{const o=OVR[k+'-'+i];if(o)q.ex={ar:o[0],en:o[1]}}));
-
-/* ================= i18n ================= */
-const T = {
-  ar:{brand:'مراجعة Corporate Finance',brandSub:'Corporate Finance · Dr. Waleed El-Bolok',home:'الرئيسية',sec:'محاضرة',
-    heroEyebrow:'مراجعة ليلة الامتحان',heroA:'ذاكر',heroB:'Corporate Finance',heroC:'وامتحن نفسك صح',
-    heroLead:'الـ 4 محاضرات في مكان واحد: شرح بسيط ومترتب بالأمثلة والقوانين، وبعدين أسئلة السكاشن والتيست بانك بس — تختار إجابتك وتعرف فورًا صح ولا غلط وليه.',
-    stSec:'محاضرات',stQ:'سؤال',stTF:'صح وغلط',stMC:'اختيار من متعدد',
-    learn:'ذاكر الشرح',quiz:'امتحن نفسك',qcount:'سؤال',answered:'اتحل',correctPct:'صح',
-    examTitle:'🎯 الامتحان الشامل',examDesc:'أسئلة عشوائية من المحاضرات اللي تختارها — زي الامتحان الحقيقي بالظبط.',
-    examSecs:'المحاضرات',examCount:'عدد الأسئلة',all:'الكل',start:'ابدأ الامتحان',
-    lesson:'الشرح',practice:'الأسئلة',
-    fAll:'الكل',fTF:'صح وغلط',fMC:'اختيار متعدد',
-    q:'سؤال',of:'من',tf:'صح أو غلط',mc:'اختيار من متعدد',T:'True',F:'False',Tar:'صح',Far:'غلط',
-    right:'إجابة صحيحة! 🎉',wrong:'إجابة غلط',theRight:'الإجابة الصح:',
-    prev:'السابق',next:'التالي',finish:'إنهاء وعرض النتيجة',
-    score:'النتيجة',ok:'صح',bad:'غلط',left:'باقي',map:'خريطة الأسئلة',
-    shuffleQ:'ترتيب عشوائي للأسئلة',shuffleO:'ترتيب عشوائي للاختيارات',reset:'ابدأ من الأول',
-    lgOk:'صح',lgBad:'غلط',lgNone:'لسه',
-    resTitle:['محتاج مراجعة 💪','كويس، كمّل! 👍','ممتاز جدًا! 🌟','أسطورة! 🏆'],
-    resSub:'جاوبت صح على {c} من {t} سؤال',
-    retryAll:'أعيد كل الأسئلة',retryWrong:'أعيد الغلط بس',backLesson:'ارجع للشرح',goHome:'الرئيسية',
-    reviewWrong:'راجع الأسئلة اللي غلطت فيها',yourAns:'إجابتك:',corrAns:'الصح:',
-    ctaT:'خلصت الشرح؟',ctaP:'يلا اختبر نفسك على أسئلة المحاضرة دي',ctaB:'ابدأ الأسئلة',
-    keys:'اختصارات:',noQ:'مفيش أسئلة هنا',notAnswered:'لسه مجاوبتش على {n} سؤال — تحب تنهي؟',
-    footer:'Corporate Finance · Lectures 1–4 · الأسئلة من السكاشن والتيست بانك بس',
-    langBtn:'EN',resetDone:'تم المسح'},
-  en:{brand:'Corporate Finance Review',brandSub:'Dr. Waleed El-Bolok',home:'Home',sec:'Lecture',
-    heroEyebrow:'Night-before-the-exam review',heroA:'Study',heroB:'Corporate Finance',heroC:'and test yourself',
-    heroLead:'All 4 lectures in one place: clear lessons with formulas and worked examples, then only the section & test-bank questions — answer and instantly see why.',
-    stSec:'Lectures',stQ:'Questions',stTF:'True / False',stMC:'Multiple choice',
-    learn:'Study lesson',quiz:'Take quiz',qcount:'questions',answered:'answered',correctPct:'correct',
-    examTitle:'🎯 Full Exam',examDesc:'Random questions from the lectures you pick — just like the real exam.',
-    examSecs:'Lectures',examCount:'Questions',all:'All',start:'Start exam',
-    lesson:'Lesson',practice:'Questions',
-    fAll:'All',fTF:'True/False',fMC:'MCQ',
-    q:'Question',of:'of',tf:'True or False',mc:'Multiple choice',T:'True',F:'False',Tar:'',Far:'',
-    right:'Correct! 🎉',wrong:'Not quite',theRight:'Correct answer:',
-    prev:'Previous',next:'Next',finish:'Finish & see result',
-    score:'Score',ok:'Right',bad:'Wrong',left:'Left',map:'Question map',
-    shuffleQ:'Shuffle questions',shuffleO:'Shuffle options',reset:'Start over',
-    lgOk:'Right',lgBad:'Wrong',lgNone:'Unanswered',
-    resTitle:['Needs review 💪','Good, keep going! 👍','Excellent! 🌟','Legend! 🏆'],
-    resSub:'You got {c} of {t} right',
-    retryAll:'Retry all',retryWrong:'Retry wrong only',backLesson:'Back to lesson',goHome:'Home',
-    reviewWrong:'Review your mistakes',yourAns:'Your answer:',corrAns:'Correct:',
-    ctaT:'Done with the lesson?',ctaP:'Test yourself on this lecture',ctaB:'Start questions',
-    keys:'Shortcuts:',noQ:'No questions here',notAnswered:'{n} questions unanswered — finish anyway?',
-    footer:'Corporate Finance · Lectures 1–4 · questions from sections & test banks only',
-    langBtn:'ع',resetDone:'Cleared'}
-};
-
-Object.assign(T.ar,{brand:'مراجعة Auditing',brandSub:'Auditing · د. محسن أنور · EELU',sec:'سكشن',heroA:'ذاكر',heroB:'Auditing',stSec:'سكاشن',stQ:'سؤال اختيارات',examSecs:'السكاشن',
- heroLead:'الشرح من ملف الريفجن، وبعدين أسئلة الاختيارات بس من الـ 4 سكاشن — تختار وتعرف فورًا صح ولا غلط وليه. وفيه خانة مقالي لوحدها.',ctaP:'يلا اختبر نفسك على أسئلة السكشن ده',footer:'Auditing · Sections 2–5 · الاختيارات من السكاشن · المقالي من الريفجن',examDesc:'أسئلة عشوائية من كل السكاشن (التكرار بيظهر مرة واحدة) — زي الامتحان الحقيقي.'});
-Object.assign(T.en,{brand:'Auditing Review',brandSub:'Auditing · Dr. Mohsen Anwar · EELU',sec:'Section',heroB:'Auditing',stSec:'Sections',stQ:'MCQs',examSecs:'Sections',
- heroLead:'Lessons from the revision file, then MCQs only from the 4 sections: answer and instantly see why. Plus a separate Essay box.',footer:'Auditing · Sections 2–5 · MCQs from sections · Essay from the revision',examDesc:'Random questions from all sections (repeats appear once) — like the real exam.'});
-/* ================= storage ================= */
-const store={get(k,d){try{const v=localStorage.getItem('aud_'+k);return v?JSON.parse(v):d}catch(e){return d}},
-  set(k,v){try{localStorage.setItem('aud_'+k,JSON.stringify(v))}catch(e){}}};
-
-/* ================= state ================= */
-const ALLQ={}; // id -> question
-SECTIONS.forEach(s=>QUESTIONS[s.id].forEach((q,i)=>{q.id=s.id+'-'+i;q.sec=s.id;ALLQ[q.id]=q}));
-const sysDark=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches;
-const S={
-  lang:store.get('lang','ar'),
-  theme:store.get('theme','light'),
-  view:{name:'home'},
-  stats:store.get('stats',{}), // qid -> 1 correct / 0 wrong (latest)
-  shuffleQ:store.get('shuffleQ',false),
-  shuffleO:store.get('shuffleO',true),
-  exam:{secs:SECTIONS.map(s=>s.id),count:20},
-  sess:null
-};
-const t=k=>T[S.lang][k];
-const L=(ar,en)=>S.lang==='ar'?ar:en;
-const secById=id=>SECTIONS.find(s=>s.id===id);
-const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
-const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-
-/* ================= icons ================= */
-const I={
- sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4.5"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',
- moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>',
- book:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20V3H6.5A2.5 2.5 0 0 0 4 5.5z"/><path d="M4 19.5A2.5 2.5 0 0 0 6.5 22H20v-5"/></svg>',
- pen:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>',
- globe:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg>',
- logo:'<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 15l4-4 3 3 5-6"/></svg>',
-};
-
-/* ================= helpers ================= */
-function secProgress(id){
-  const qs=QUESTIONS[id];let a=0,c=0;
-  qs.forEach(q=>{if(q.id in S.stats){a++;if(S.stats[q.id]===1)c++}});
-  return {total:qs.length,a,c};
-}
-function saveStats(){store.set('stats',S.stats)}
-function go(view){S.view=view;render();window.scrollTo({top:0,behavior:'instant'in window?'instant':'auto'})}
-
-/* ================= session ================= */
-function makeSession(key,title,ids,c,meta={}){
-  const list=S.shuffleQ||meta.random?shuffle(ids):ids.slice();
-  const orders={};
-  list.forEach(id=>{const q=ALLQ[id];orders[id]=q.t==='mc'?(S.shuffleO?shuffle(q.o.map((_,i)=>i)):q.o.map((_,i)=>i)):[0,1]});
-  S.sess={key,title,ids:list,all:ids,orders,ans:{},idx:0,c,filter:'all',done:false,...meta};
-}
-function sessView(){
-  const s=S.sess; if(!s) return [];
-  if(s.filter==='all') return s.ids;
-  return s.ids.filter(id=>ALLQ[id].t===s.filter);
-}
-function startSectionQuiz(id,filter='all'){
-  const sec=secById(id);
-  makeSession(id,sec.title,QUESTIONS[id].map(q=>q.id),sec.c);
-  S.sess.filter=filter;
-  go({name:'sec',id,tab:'quiz'});
-}
-function startExam(){
-  const pool=[],seen=new Set();shuffle(S.exam.secs.flatMap(id=>QUESTIONS[id])).forEach(q=>{const k=q.g||q.id;if(!seen.has(k)){seen.add(k);pool.push(q.id)}});
-  if(!pool.length) return;
-  const n=S.exam.count==='all'?pool.length:Math.min(S.exam.count,pool.length);
-  const ids=shuffle(pool).slice(0,n);
-  makeSession('exam',{ar:'الامتحان الشامل',en:'Full Exam'},ids,'var(--sx)',{exam:true});
-  S.sess.ids=ids; // already random
-  go({name:'exam'});
-}
-
-/* ================= render: chrome ================= */
-function renderTop(){
-  const v=S.view;
-  const navBtns=[`<button class="${v.name==='home'?'on':''}" data-go="home">${t('home')}</button>`]
-    .concat(SECTIONS.map(s=>`<button class="${v.id===s.id?'on':''}" data-go="sec" data-id="${s.id}">${t('sec')} ${+s.n}</button>`))
-    .concat([`<button class="${v.name==='exam'?'on':''}" data-act="exam-home">${L('الامتحان الشامل','Full exam')}</button>`,`<button class="${v.name==='essay'?'on':''}" data-go="essay">${L('مقالي','Essay')}</button>`]).join('');
-  return `<header class="top"><div class="wrap">
-    <div class="logo"><div class="logo-mark">${I.logo}</div><div>${t('brand')}<small>${t('brandSub')}</small></div></div>
-    <nav class="nav">${navBtns}</nav>
-    <div class="tools">
-      <button class="tbtn" data-act="lang" title="Language">${I.globe}<span>${t('langBtn')}</span></button>
-      <button class="tbtn" data-act="theme" title="Theme">${S.theme==='dark'?I.sun:I.moon}</button>
-    </div></div></header>
-    <div class="mnav">${navBtns}</div>`;
-}
-
-/* ================= render: home ================= */
-function renderHome(){
-  const tot=Object.values(QUESTIONS).reduce((a,b)=>a+b.length,0);
-  const tf=Object.values(QUESTIONS).flat().filter(q=>q.t==='tf').length;
-  const cards=SECTIONS.map(s=>{const p=secProgress(s.id);const pct=p.total?Math.round(p.a/p.total*100):0;
-    return `<article class="scard fade" style="--c:${s.c}">
-      <div class="num">${s.n}</div>
-      <span class="tag">${t('sec')} ${s.n}</span>
-      <h3>${s.title[S.lang]}</h3><p>${s.desc[S.lang]}</p>
-      <div class="topics">${s.topics.map(x=>`<span class="en">${x}</span>`).join('')}</div>
-      <div class="prog"><i style="width:${pct}%"></i></div>
-      <div class="progtxt"><span>${p.a}/${p.total} ${t('answered')}</span><span>${p.a?Math.round(p.c/p.a*100):0}% ${t('correctPct')}</span></div>
-      <div class="row"><button class="btn pri" data-go="sec" data-id="${s.id}">${I.book}${t('learn')}</button>
-      <button class="btn sec" data-act="quiz" data-id="${s.id}">${I.pen}${t('quiz')} · ${p.total}</button></div>
-    </article>`}).join('');
-  return `<main class="wrap">
-   <section class="hero fade"><span class="eyebrow"><i></i>${t('heroEyebrow')}</span>
-    <h1>${t('heroA')} <span class="hl">${t('heroB')}</span><br>${t('heroC')}</h1>
-    <p class="lead">${t('heroLead')}</p>
-    <div class="stats"><div class="stat"><b>${SECTIONS.length}</b><span>${t('stSec')}</span></div>
-     <div class="stat"><b>${tot}</b><span>${t('stQ')}</span></div>
-     <div class="stat"><b>${ESSAYS.length}</b><span>${L('مقالي','Essay')}</span></div></div>
-   </section>
-   <section class="secgrid">${cards}</section>
-   ${renderEssayCard()}
-   ${renderExamCard()}
-  </main>`;
-}
-function renderExamCard(){
-  const counts=[10,20,40,'all'];
-  return `<section class="examcard fade" id="examcard"><h3>${t('examTitle')}</h3><p>${t('examDesc')}</p>
-   <div class="opts">
-    <div><label class="lbl">${t('examSecs')}</label><div class="seg">${SECTIONS.map(s=>`<button class="${S.exam.secs.includes(s.id)?'on':''}" data-act="exsec" data-id="${s.id}">${t('sec')} ${+s.n}</button>`).join('')}</div></div>
-    <div><label class="lbl">${t('examCount')}</label><div class="seg">${counts.map(c=>`<button class="${S.exam.count===c?'on':''}" data-act="excount" data-v="${c}">${c==='all'?t('all'):c}</button>`).join('')}</div></div>
-    <button class="btn pri" data-act="exam" ${S.exam.secs.length?'':'disabled'}>${I.pen}${t('start')}</button>
-   </div></section>`;
-}
-
-/* ================= render: section ================= */
-function renderSection(){
-  const s=secById(S.view.id);const tab=S.view.tab||'lesson';
-  const head=`<div class="phead fade"><div class="crumbs"><button data-go="home">${t('home')}</button><span>›</span><span>${t('sec')} ${s.n}</span></div>
-   <h1>${s.title[S.lang]}</h1><p>${s.desc[S.lang]}</p>
-   <div class="subtabs"><button class="${tab==='lesson'?'on':''}" data-go="sec" data-id="${s.id}" data-tab="lesson">${I.book}${t('lesson')}</button>
-   <button class="${tab==='quiz'?'on':''}" data-act="quiz" data-id="${s.id}">${I.pen}${t('practice')} · ${QUESTIONS[s.id].length}</button></div></div>`;
-  let body='';
-  if(tab==='lesson'){
-    body=`<div class="lesson fade">${s.lesson(L)}
-     <div class="cta"><div><h3>${t('ctaT')}</h3><p>${t('ctaP')} (${QUESTIONS[s.id].length} ${t('qcount')})</p></div>
-     <button class="btn pri" data-act="quiz" data-id="${s.id}">${I.pen}${t('ctaB')}</button></div></div>`;
-  } else {
-    if(!S.sess||S.sess.key!==s.id) makeSession(s.id,s.title,QUESTIONS[s.id].map(q=>q.id),s.c);
-    body=renderQuiz();
+  const q=document.getElementById('q');
+  function filter(t){
+    t=t.trim().toLowerCase();
+    document.querySelectorAll('section').forEach(sec=>{
+      const secText=sec.querySelector('.sec-head').textContent.toLowerCase();
+      const secMatch=t && secText.includes(t);
+      let any=false;
+      sec.querySelectorAll('tbody tr').forEach(tr=>{
+        const ok=!t||secMatch||tr.textContent.toLowerCase().includes(t);
+        tr.classList.toggle('hide',!ok); if(ok) any=true;
+      });
+      sec.style.display=(any||!t)?'':'none';
+    });
   }
-  return `<main class="wrap" style="--c:${s.c}">${head}${body}</main>`;
-}
-function renderExamPage(){
-  if(!S.sess||!S.sess.exam) return `<main class="wrap" style="padding-top:30px">${renderExamCard()}</main>`;
-  return `<main class="wrap" style="--c:var(--sx)"><div class="phead fade"><div class="crumbs"><button data-go="home">${t('home')}</button><span>›</span><span>${t('examTitle').replace('🎯 ','')}</span></div>
-   <h1>${t('examTitle')}</h1><p>${S.sess.ids.length} ${t('qcount')}</p></div>${renderQuiz()}</main>`;
-}
-
-/* ================= render: quiz ================= */
-function renderQuiz(){
-  const s=S.sess;const list=sessView();
-  if(s.done) return renderResult();
-  if(!list.length) return `<div class="qcard">${t('noQ')}</div>`;
-  if(s.idx>=list.length) s.idx=list.length-1;
-  const id=list[s.idx];const q=ALLQ[id];const ord=s.orders[id];const ans=s.ans[id];const answered=ans!==undefined;
-  const nOk=list.filter(x=>s.ans[x]!==undefined&&s.ans[x]===ALLQ[x].a).length;
-  const nBad=list.filter(x=>s.ans[x]!==undefined&&s.ans[x]!==ALLQ[x].a).length;
-  const nLeft=list.length-nOk-nBad;
-  const letters='ABCDE';
-  let opts='';
-  if(q.t==='tf'){
-    opts=`<div class="opts2 tf">${[0,1].map(i=>{let cls='';if(answered){if(i===q.a)cls='ok';else if(i===ans)cls='bad';else cls='dim'}
-      const lbl=i===0?t('T'):t('F');const ar=i===0?t('Tar'):t('Far');
-      return `<button class="opt ${cls}" data-act="ans" data-i="${i}" ${answered?'disabled':''}>${cls==='ok'?'<span class="mk">✓</span>':cls==='bad'?'<span class="mk">✗</span>':''}<span>${lbl}${ar?`<span class="ar-t">${ar}</span>`:''}</span></button>`}).join('')}</div>`;
-  } else {
-    opts=`<div class="opts2">${ord.map((oi,pos)=>{let cls='';if(answered){if(oi===q.a)cls='ok';else if(oi===ans)cls='bad';else cls='dim'}
-      return `<button class="opt ${cls}" data-act="ans" data-i="${oi}" ${answered?'disabled':''}><span class="L">${letters[pos]}</span><span class="tx">${esc(q.o[oi])}</span>${cls==='ok'?'<span class="mk" style="color:var(--ok)">✓</span>':cls==='bad'?'<span class="mk" style="color:var(--bad)">✗</span>':''}</button>`}).join('')}</div>`;
-  }
-  let fb='';
-  if(answered){const good=ans===q.a;const rightTxt=q.t==='tf'?(q.a===0?'True':'False'):q.o[q.a];
-    fb=`<div class="fb ${good?'ok':'bad'}"><div class="ico">${good?'✓':'✗'}</div><div><h4>${good?t('right'):t('wrong')}</h4>
-     ${good?'':`<p style="margin-bottom:4px">${t('theRight')} <span class="right">${esc(rightTxt)}</span></p>`}
-     <p>${esc(q.ex[S.lang])}</p></div></div>`}
-  const last=s.idx===list.length-1;
-  const secTag=s.exam?`<span class="badge gray">${t('sec')} ${secById(q.sec).n}</span>`:'';
-  const filters=true?'':`<div class="filters">${[['all','fAll'],['tf','fTF'],['mc','fMC']].map(([f,k])=>`<button class="${s.filter===f?'on':''}" data-act="filter" data-f="${f}">${t(k)}</button>`).join('')}</div>`;
-  const dots=list.map((x,i)=>{let c='';if(s.ans[x]!==undefined)c=s.ans[x]===ALLQ[x].a?'ok':'bad';return `<button class="dot ${c} ${i===s.idx?'cur':''}" data-act="jump" data-i="${i}">${i+1}</button>`}).join('');
-  const pct=Math.round((nOk+nBad)/list.length*100);
-  return `<div class="qz">
-   <div>
-    <div class="qbar">${filters}<span class="kbd">${t('keys')} ${q.t==='tf'?'<kbd>T</kbd><kbd>F</kbd>':'<kbd>A</kbd>–<kbd>'+(q.o.length>4?'E':'D')+'</kbd>'} · <kbd>Enter</kbd> ${t('next')}</span></div>
-    <div class="topprog"><i style="width:${pct}%"></i></div>
-    <div class="qcard fade" id="qcard">
-     <div class="meta"><span class="qno">${t('q')} <b>${s.idx+1}</b> ${t('of')} ${list.length}</span><span class="badge">${q.t==='tf'?t('tf'):t('mc')}</span>${secTag}</div>
-     <p class="qtext">${esc(q.q)}</p>
-     ${opts}${fb}
-     <div class="qnav"><button class="btn ghost" data-act="prev" ${s.idx===0?'disabled':''}>${S.lang==='ar'?'→':'←'} ${t('prev')}</button>
-      ${last?`<button class="btn pri" data-act="finish">${t('finish')}</button>`:`<button class="btn ${answered?'pri':'sec'}" data-act="next">${t('next')} ${S.lang==='ar'?'←':'→'}</button>`}</div>
-    </div>
-   </div>
-   <aside class="side-p">
-    <div class="pbox"><h4><span>${t('score')}</span><span>${pct}%</span></h4>
-     <div class="score3"><div class="o"><b>${nOk}</b><small>${t('ok')}</small></div><div class="x"><b>${nBad}</b><small>${t('bad')}</small></div><div><b>${nLeft}</b><small>${t('left')}</small></div></div></div>
-    <div class="pbox"><h4><span>${t('map')}</span><span>${list.length}</span></h4><div class="dots">${dots}</div>
-     <div class="legend"><span><i style="background:var(--ok)"></i>${t('lgOk')}</span><span><i style="background:var(--bad)"></i>${t('lgBad')}</span><span><i style="background:var(--line2)"></i>${t('lgNone')}</span></div></div>
-    <div class="pbox">
-     ${s.exam?'':`<div class="toggle" data-act="tq"><span>${t('shuffleQ')}</span><span class="sw ${S.shuffleQ?'on':''}"></span></div>`}
-     <div class="toggle" data-act="to"><span>${t('shuffleO')}</span><span class="sw ${S.shuffleO?'on':''}"></span></div>
-     <button class="btn sec" style="width:100%;margin-top:8px" data-act="reset">↺ ${t('reset')}</button>
-    </div>
-   </aside></div>`;
-}
-
-function renderResult(){
-  const s=S.sess;const list=sessView();
-  const c=list.filter(x=>s.ans[x]===ALLQ[x].a).length;const tot=list.length;const pct=tot?Math.round(c/tot*100):0;
-  const lvl=pct<50?0:pct<75?1:pct<90?2:3;
-  const R=80,C=2*Math.PI*R;
-  const col=pct<50?'var(--bad)':pct<75?'var(--accent)':'var(--ok)';
-  const wrong=list.filter(x=>s.ans[x]!==undefined&&s.ans[x]!==ALLQ[x].a);
-  const fmt=q=>i=>q.t==='tf'?(i===0?'True':'False'):q.o[i];
-  const rv=wrong.map(x=>{const q=ALLQ[x];const f=fmt(q);return `<div class="rv"><div class="qq">${esc(q.q)}</div>
-    <div class="aa"><span>${t('yourAns')}</span> <span class="y">${esc(f(s.ans[x]))}</span> · <span>${t('corrAns')}</span> <span class="c">${esc(f(q.a))}</span></div>
-    <div class="ee">💡 ${esc(q.ex[S.lang])}</div></div>`}).join('');
-  return `<div class="result fade" style="margin-bottom:60px">
-   <div class="ring"><svg width="190" height="190"><circle cx="95" cy="95" r="${R}" fill="none" stroke="var(--surface2)" stroke-width="16"/>
-    <circle cx="95" cy="95" r="${R}" fill="none" stroke="${col}" stroke-width="16" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C}" id="ringc" data-off="${C*(1-pct/100)}" style="transition:stroke-dashoffset 1.2s cubic-bezier(.2,.8,.2,1)"/></svg>
-    <div class="v"><b>${pct}%</b><small>${c} / ${tot}</small></div></div>
-   <h2>${t('resTitle')[lvl]}</h2><p>${t('resSub').replace('{c}',c).replace('{t}',tot)}</p>
-   <div class="row">
-    ${wrong.length?`<button class="btn pri" data-act="retry-wrong">${t('retryWrong')} (${wrong.length})</button>`:''}
-    <button class="btn sec" data-act="retry-all">${t('retryAll')}</button>
-    ${s.exam?`<button class="btn ghost" data-go="home">${t('goHome')}</button>`:`<button class="btn ghost" data-go="sec" data-id="${s.key}" data-tab="lesson">${t('backLesson')}</button>`}
-   </div>
-   ${wrong.length?`<div class="review"><h3>${t('reviewWrong')}</h3>${rv}</div>`:''}
-  </div>`;
-}
-
-function renderEssayCard(){return `<article class="scard ecard fade"><div class="num">✍️</div><span class="tag">${L('مقالي','Essay')}</span><h3>${L('أسئلة المقالي (Essay)','Essay questions')}</h3><p>${L('مستقلة عن السكاشن: تعريف PCAOB وAICPA وIAASB ووظايفهم، وكمان الـ GAAS. حاول تجاوب في دماغك وبعدين اظهر الإجابة.','Separate from the sections: PCAOB, AICPA, IAASB and GAAS. Try answering first, then reveal.')}</p><div class="row"><button class="btn pri" data-go="essay">${I.pen}${L('افتح المقالي','Open essay')} · ${ESSAYS.length}</button></div></article>`}
-function renderEssay(){
- const items=ESSAYS.map((x,i)=>`<details class="es"><summary><span class="qn">Q${i+1}</span><span>${esc(x.q)}</span></summary><div class="bd"><div class="tblwrap"><table class="cmp"><tbody>${x.rows.map(r=>`<tr><td>${L(r[0],r[1])}</td><td>${r[2]}</td></tr>`).join('')}</tbody></table></div><div class="call mem"><span class="ci">🧠</span><div>${L(x.g[0],x.g[1])}</div></div></div></details>`).join('');
- return `<main class="wrap" style="--c:var(--sx)"><div class="phead fade"><div class="crumbs"><button data-go="home">${t('home')}</button><span>›</span><span>${L('مقالي','Essay')}</span></div><h1>✍️ ${L('مقالي (Essay)','Essay questions')}</h1><p>${L('دوس على السؤال عشان تشوف الإجابة النموذجية.','Tap a question to reveal the model answer.')}</p></div><div class="lesson fade">${items}</div></main>`}
-/* ================= main render ================= */
-function render(){
-  document.documentElement.lang=S.lang;document.documentElement.dir=S.lang==='ar'?'rtl':'ltr';
-  document.documentElement.dataset.theme=S.theme;
-  document.title=t('brand');
-  const v=S.view;let main='';
-  if(v.name==='home') main=renderHome();
-  else if(v.name==='sec') main=renderSection();
-  else if(v.name==='exam') main=renderExamPage();
-  else if(v.name==='essay') main=renderEssay();
-  document.getElementById('app').innerHTML=renderTop()+main+`<footer>${t('footer')}</footer>`;
-  const ring=document.getElementById('ringc');
-  if(ring) requestAnimationFrame(()=>requestAnimationFrame(()=>ring.style.strokeDashoffset=ring.dataset.off));
-}
-function rerenderQuiz(scrollCard){render();if(scrollCard){const c=document.getElementById('qcard');if(c){const r=c.getBoundingClientRect();if(r.top<70||r.top>window.innerHeight*.5)window.scrollTo({top:window.scrollY+r.top-90,behavior:'smooth'})}}}
-
-/* ================= actions ================= */
-function answer(i){
-  const s=S.sess;if(!s||s.done)return;const list=sessView();const id=list[s.idx];if(s.ans[id]!==undefined)return;
-  s.ans[id]=i;const ok=i===ALLQ[id].a;S.stats[id]=ok?1:0;saveStats();
-  render();
-  if(ok) burst(14);
-}
-function finish(){
-  const s=S.sess;const list=sessView();const left=list.filter(x=>s.ans[x]===undefined).length;
-  if(left&&!confirm(t('notAnswered').replace('{n}',left)))return;
-  s.done=true;render();window.scrollTo({top:0,behavior:'smooth'});
-  const c=list.filter(x=>s.ans[x]===ALLQ[x].a).length;if(list.length&&c/list.length>=.75)burst(80);
-}
-function burst(n){
-  const box=document.createElement('div');box.className='confetti';const cols=['#4b52d6','#ffbe3b','#2fd3cc','#ff7ab3','#37d38c'];
-  for(let i=0;i<n;i++){const e=document.createElement('i');e.style.left=Math.random()*100+'vw';e.style.background=cols[i%cols.length];
-    e.style.animationDuration=(1.4+Math.random()*1.6)+'s';e.style.animationDelay=Math.random()*.3+'s';e.style.transform=`rotate(${Math.random()*360}deg)`;box.appendChild(e)}
-  document.body.appendChild(box);setTimeout(()=>box.remove(),3500);
-}
-function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),1600)}
-
-document.addEventListener('click',e=>{
-  const b=e.target.closest('[data-go],[data-act]');if(!b)return;
-  if(b.dataset.go){const v={name:b.dataset.go};if(b.dataset.id)v.id=b.dataset.id;v.tab=b.dataset.tab||'lesson';go(v);return}
-  const a=b.dataset.act;const s=S.sess;
-  switch(a){
-    case 'lang':S.lang=S.lang==='ar'?'en':'ar';store.set('lang',S.lang);render();break;
-    case 'theme':S.theme=S.theme==='dark'?'light':'dark';store.set('theme',S.theme);render();break;
-    case 'quiz':startSectionQuiz(b.dataset.id);break;
-    case 'exam-home':go({name:'exam'});break;
-    case 'exsec':{const id=b.dataset.id;const i=S.exam.secs.indexOf(id);i>=0?S.exam.secs.splice(i,1):S.exam.secs.push(id);render();break}
-    case 'excount':S.exam.count=b.dataset.v==='all'?'all':+b.dataset.v;render();break;
-    case 'exam':startExam();break;
-    case 'ans':answer(+b.dataset.i);break;
-    case 'next':s.idx=Math.min(s.idx+1,sessView().length-1);rerenderQuiz(true);break;
-    case 'prev':s.idx=Math.max(s.idx-1,0);rerenderQuiz(true);break;
-    case 'jump':s.idx=+b.dataset.i;rerenderQuiz(true);break;
-    case 'finish':finish();break;
-    case 'filter':s.filter=b.dataset.f;s.idx=0;render();break;
-    case 'tq':S.shuffleQ=!S.shuffleQ;store.set('shuffleQ',S.shuffleQ);{const f=s.filter;makeSession(s.key,s.title,s.all,s.c);S.sess.filter=f}render();break;
-    case 'to':S.shuffleO=!S.shuffleO;store.set('shuffleO',S.shuffleO);Object.keys(s.orders).forEach(id=>{const q=ALLQ[id];if(q.t==='mc'&&s.ans[id]===undefined)s.orders[id]=S.shuffleO?shuffle(q.o.map((_,i)=>i)):q.o.map((_,i)=>i)});render();break;
-    case 'reset':{const f=s.filter;if(s.exam){startExam()}else{makeSession(s.key,s.title,s.all,s.c);S.sess.filter=f;render()}toast(t('resetDone'));break}
-    case 'retry-all':{const f=s.filter;if(s.exam){const ids=shuffle(s.ids);makeSession('exam',s.title,ids,s.c,{exam:true,random:true})}else{makeSession(s.key,s.title,s.all,s.c);S.sess.filter=f}render();window.scrollTo({top:0});break}
-    case 'retry-wrong':{const list=sessView();const w=list.filter(x=>s.ans[x]!==undefined&&s.ans[x]!==ALLQ[x].a);
-      makeSession(s.key,s.title,w,s.c,{exam:s.exam});S.sess.filter='all';render();window.scrollTo({top:0});break}
-  }
-});
-document.addEventListener('keydown',e=>{
-  if(e.metaKey||e.ctrlKey||e.altKey)return;
-  const s=S.sess;if(!s||s.done)return;if(!document.getElementById('qcard'))return;
-  const list=sessView();const id=list[s.idx];const q=ALLQ[id];const k=e.key.toLowerCase();
-  if(q.t==='tf'){if(k==='t'||k==='1'){answer(0);return}if(k==='f'||k==='2'){answer(1);return}}
-  else{const m={a:0,b:1,c:2,d:3,e:4,'1':0,'2':1,'3':2,'4':3,'5':4}[k];if(m!==undefined&&m<q.o.length){answer(s.orders[id][m]);return}}
-  if(k==='enter'){e.preventDefault();if(s.idx===list.length-1){if(s.ans[id]!==undefined)finish()}else{s.idx++;rerenderQuiz(true)}}
-  const nextKey=S.lang==='ar'?'arrowleft':'arrowright',prevKey=S.lang==='ar'?'arrowright':'arrowleft';
-  if(k===nextKey&&s.idx<list.length-1){s.idx++;rerenderQuiz(true)}
-  if(k===prevKey&&s.idx>0){s.idx--;rerenderQuiz(true)}
-});
-render();
-
+  q.addEventListener('input',e=>filter(e.target.value));
 </script>
 </body>
 </html>
